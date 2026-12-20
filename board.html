@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BoardBattle Pro — Ashish Roy vs Swati | NCERT Class 12 Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0f1626;
+      --bg-card: rgba(18, 26, 46, 0.78);
+      --bg-card-solid: #121a2e;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(99, 102, 241, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --bio: #10b981;
+      --bio-soft: rgba(16, 185, 129, 0.14);
+      --chem: #06b6d4;
+      --chem-soft: rgba(6, 182, 212, 0.14);
+      --accent: #6366f1;
+      --accent-2: #8b5cf6;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+
+      --ashish: #3b82f6;
+      --swati: #ec4899;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-xl: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(99, 102, 241, 0.13), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(6, 182, 212, 0.09), transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.22); border-radius: 99px; }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 16px; }
+    .gap-4 { gap: 22px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mt-4 { margin-top: 26px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 18px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #fff;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.55);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-bio {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.45);
+    }
+    .btn-chem {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      box-shadow: 0 8px 22px -6px rgba(6, 182, 212, 0.45);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      box-shadow: 0 8px 22px -6px rgba(244, 63, 94, 0.45);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0f19;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* Cards & Glass */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-xl);
+    }
+    .card-sm { padding: 16px; border-radius: var(--radius-md); }
+
+    /* Inputs */
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-bio { background: var(--bio-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.28); }
+    .badge-chem { background: var(--chem-soft); color: #22d3ee; border: 1px solid rgba(6,182,212,0.28); }
+    .badge-gold { background: var(--gold-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+    .badge-danger { background: var(--danger-soft); color: #fb7185; border: 1px solid rgba(244,63,94,0.32); }
+    .badge-accent { background: rgba(99,102,241,0.16); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+    .badge-ashish { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+    .badge-swati { background: rgba(236,72,153,0.16); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+
+    /* Login Screen */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-box::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.45), rgba(99,102,241,0.45), rgba(236,72,153,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .player-select-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.03);
+      border: 2px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .player-select-card:hover { background: rgba(255,255,255,0.06); }
+    .player-select-card.active-ashish {
+      border-color: var(--ashish);
+      background: rgba(59, 130, 246, 0.12);
+      box-shadow: 0 0 25px -8px rgba(59,130,246,0.55);
+    }
+    .player-select-card.active-swati {
+      border-color: var(--swati);
+      background: rgba(236, 72, 153, 0.12);
+      box-shadow: 0 0 25px -8px rgba(236,72,153,0.55);
+    }
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .avatar-ashish { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+    .avatar-swati { background: linear-gradient(135deg, #db2777, #f472b6); }
+
+    /* App Layout */
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 16px 90px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #34d399, #60a5fa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Navigation Tabs */
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      white-space: nowrap;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover { color: var(--text-primary); background: rgba(255,255,255,0.08); }
+    .nav-pill.active {
+      background: linear-gradient(135deg, rgba(99,102,241,0.28), rgba(139,92,246,0.22));
+      border-color: rgba(129,140,248,0.55);
+      color: #fff;
+      box-shadow: 0 6px 20px -8px rgba(99,102,241,0.6);
+    }
+    .pill-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+
+    /* Hero VS Banner */
+    .vs-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(15,23,42,0.85), rgba(219,39,119,0.14));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 700px) {
+      .vs-arena { grid-template-columns: 1fr; text-align: center; }
+    }
+    .vs-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #ef4444);
+      color: #090d16;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin: 0 auto;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Stat Box */
+    .stat-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Timer Display */
+    .timer-banner {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.92);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+    }
+    .timer-digits {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .timer-urgent { color: var(--danger); animation: pulse 1s infinite; }
+    .timer-grace { color: var(--gold); }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    /* Question Items */
+    .q-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .photo-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 3/4;
+      background: #050811;
+      cursor: pointer;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .photo-thumb:hover img { transform: scale(1.04); }
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(244,63,94,0.92);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-hd-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(0,0,0,0.75);
+      color: #34d399;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* Syllabus Chapter Card */
+    .chapter-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .chapter-card:hover { border-color: rgba(148,163,184,0.35); transform: translateY(-2px); }
+    .chapter-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    /* Lightbox Modal for HD Photos */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.95);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox-stage {
+      flex: 1;
+      width: 100%;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox-img {
+      max-width: 95%;
+      max-height: 82vh;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+    }
+    .toast {
+      background: #162038;
+      border: 1px solid rgba(148,163,184,0.28);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.55);
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Penalty Flash Box */
+    .penalty-alert {
+      background: linear-gradient(135deg, rgba(225,29,72,0.24), rgba(15,23,42,0.9));
+      border: 2px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen">
+    <div class="card login-box">
+      <div class="text-center mb-3">
+        <span class="badge badge-gold mb-2">BOARD EXAM ARENA • NCERT CLASS 12</span>
+        <h1 style="font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;">BoardBattle Pro</h1>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Daily Evening Debate • Biology (13 Ch) &amp; Chemistry (10 Ch)
+        </p>
+      </div>
+
+      <div class="grid-2 mb-3">
+        <div id="pick-ashish" class="player-select-card active-ashish" onclick="selectLoginPlayer('ashish')">
+          <div class="avatar-circle avatar-ashish">AR</div>
+          <div style="font-weight: 800; font-size: 1.02rem;">Ashish Roy</div>
+          <div style="font-size: 0.75rem; color: var(--text-secondary);">Challenger #1</div>
+        </div>
+        <div id="pick-swati" class="player-select-card" onclick="selectLoginPlayer('swati')">
+          <div class="avatar-circle avatar-swati">SW</div>
+          <div style="font-weight: 800; font-size: 1.02rem;">Swati</div>
+          <div style="font-size: 0.75rem; color: var(--text-secondary);">Challenger #2</div>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="mb-2">
+          <label for="login-passcode">Enter Passcode for <span id="login-selected-name" style="color:#fff;">Ashish Roy</span></label>
+          <input id="login-passcode" type="password" inputmode="numeric" placeholder="Enter PIN (e.g. 1111)" required />
+        </div>
+        <div id="login-error" class="hidden mb-2" style="color: var(--danger); font-size: 0.82rem; font-weight: 700;"></div>
+        <button type="submit" class="btn btn-primary w-full" style="padding: 13px;">
+          Unlock Arena &amp; Enter →
+        </button>
+      </form>
+
+      <div class="mt-3 text-center" style="font-size: 0.76rem; color: var(--text-muted); background: rgba(255,255,255,0.03); padding: 10px; border-radius: 10px;">
+        Default PINs: <b>Ashish Roy = <span class="mono">1111</span></b> • <b>Swati = <span class="mono">2222</span></b><br/>
+        (You can change passcodes anytime inside Settings)
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <div id="header-avatar" class="avatar-circle avatar-ashish" style="width:42px; height:42px; font-size:0.95rem; margin:0;">AR</div>
+        <div>
+          <div class="brand-title">Welcome, <span id="welcome-name">Ashish Roy</span>! 👋</div>
+          <div style="font-size: 0.76rem; color: var(--text-secondary);">
+            Evening Board Battle • <span id="sync-status-label">Offline / Local Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="switchTab('sync')">🔄 Sync / Share</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchPlayerQuick()">🔁 Switch User</button>
+        <button class="btn btn-danger btn-sm" onclick="logout()">🔒 Lock</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-pills">
+      <button class="nav-pill active" data-tab="dashboard" onclick="switchTab('dashboard')">🏆 Dashboard</button>
+      <button class="nav-pill" data-tab="create" onclick="switchTab('create')">✍️ Set Questions</button>
+      <button class="nav-pill" data-tab="attempt" onclick="switchTab('attempt')">
+        ⏱️ Attempt Test <span id="badge-pending-tests" class="pill-count hidden">0</span>
+      </button>
+      <button class="nav-pill" data-tab="check" onclick="switchTab('check')">
+        📸 Check Copies <span id="badge-pending-checks" class="pill-count hidden">0</span>
+      </button>
+      <button class="nav-pill" data-tab="results" onclick="switchTab('results')">📊 Results</button>
+      <button class="nav-pill" data-tab="syllabus" onclick="switchTab('syllabus')">📚 NCERT Syllabus</button>
+      <button class="nav-pill" data-tab="sync" onclick="switchTab('sync')">⚙️ Cloud &amp; PINs</button>
+    </nav>
+
+    <!-- ==================== TAB: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-view">
+      <!-- VS Arena -->
+      <div class="vs-arena">
+        <div class="flex items-center gap-3" style="justify-content: flex-start;">
+          <div class="avatar-circle avatar-ashish" style="margin:0; flex-shrink:0;">AR</div>
+          <div>
+            <div style="font-weight: 800; font-size: 1.15rem;">Ashish Roy</div>
+            <div class="flex items-center gap-2 mt-1" style="flex-wrap: wrap;">
+              <span class="badge badge-ashish mono" id="dash-ashish-avg">0% Avg</span>
+              <span class="badge badge-gold mono" id="dash-ashish-wins">0 Wins</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;" id="dash-ashish-sub">
+              Bio: 0% • Chem: 0% • Penalties: 0
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="vs-badge">VS</div>
+          <div style="font-size: 0.72rem; color: var(--text-secondary); font-weight: 700; margin-top: 6px;" id="dash-total-battles">0 Battles</div>
+        </div>
+
+        <div class="flex items-center gap-3" style="justify-content: flex-end; text-align: right;">
+          <div>
+            <div style="font-weight: 800; font-size: 1.15rem;">Swati</div>
+            <div class="flex items-center gap-2 mt-1" style="justify-content: flex-end; flex-wrap: wrap;">
+              <span class="badge badge-gold mono" id="dash-swati-wins">0 Wins</span>
+              <span class="badge badge-swati mono" id="dash-swati-avg">0% Avg</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;" id="dash-swati-sub">
+              Bio: 0% • Chem: 0% • Penalties: 0
+            </div>
+          </div>
+          <div class="avatar-circle avatar-swati" style="margin:0; flex-shrink:0;">SW</div>
+        </div>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="grid-4 mb-3">
+        <div class="stat-box">
+          <div class="stat-label">🧬 Biology Syllabus</div>
+          <div class="stat-val" style="color: var(--bio);"><span id="kpi-bio-done">0</span><span style="font-size:0.95rem; color:var(--text-muted);"> / 13</span></div>
+          <div class="progress-track mt-2"><div id="kpi-bio-bar" class="progress-fill" style="width:0%; background: var(--bio);"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">⚗️ Chemistry Syllabus</div>
+          <div class="stat-val" style="color: var(--chem);"><span id="kpi-chem-done">0</span><span style="font-size:0.95rem; color:var(--text-muted);"> / 10</span></div>
+          <div class="progress-track mt-2"><div id="kpi-chem-bar" class="progress-fill" style="width:0%; background: var(--chem);"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">⏱️ Your Pending Tests</div>
+          <div class="stat-val" style="color: var(--gold);" id="kpi-pending-tests">0</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Ready to attempt</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">📸 Copies To Check</div>
+          <div class="stat-val" style="color: var(--accent-2);" id="kpi-pending-checks">0</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Opponent HD sheets</div>
+        </div>
+      </div>
+
+      <!-- Today's Evening Schedule + Quick Actions -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 style="font-size: 1.05rem; font-weight: 800;">🌆 Daily Evening Debate Flow</h3>
+            <span class="badge badge-accent" id="today-date-badge">Today</span>
+          </div>
+          <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Pehle <b>Biology</b> ka chapter test with timer, uske baad <b>Chemistry</b> ka round!
+          </p>
+
+          <div class="q-item" style="border-left: 3px solid var(--bio);">
+            <div class="flex items-center justify-between">
+              <span class="badge badge-bio">ROUND 1 • BIOLOGY</span>
+              <span id="round1-status" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Not Started Today</span>
+            </div>
+            <div style="font-size: 0.84rem; margin-top: 8px; color: var(--text-secondary);" id="round1-detail">
+              Dono ek dusre ke liye Biology ke questions banakar submit karein.
+            </div>
+            <div class="mt-2">
+              <button class="btn btn-bio btn-sm" onclick="quickStartSet('Biology')">✍️ Set Biology Paper</button>
+            </div>
+          </div>
+
+          <div class="q-item" style="border-left: 3px solid var(--chem); margin-bottom: 0;">
+            <div class="flex items-center justify-between">
+              <span class="badge badge-chem">ROUND 2 • CHEMISTRY</span>
+              <span id="round2-status" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">After Biology</span>
+            </div>
+            <div style="font-size: 0.84rem; margin-top: 8px; color: var(--text-secondary);" id="round2-detail">
+              Biology round ke baad Chemistry chapter ka battle start karein.
+            </div>
+            <div class="mt-2">
+              <button class="btn btn-chem btn-sm" onclick="quickStartSet('Chemistry')">✍️ Set Chemistry Paper</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 style="font-size: 1.05rem; font-weight: 800;">⚡ Recent Battle Feed</h3>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('results')">View All</button>
+          </div>
+          <div id="recent-feed" class="flex-col gap-2">
+            <div style="color: var(--text-muted); font-size: 0.86rem; padding: 20px 0; text-align: center;">
+              Abhi koi battle complete nahi hua. "Set Questions" se aaj ka pehla challenge bhejein!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: SET QUESTIONS ==================== -->
+    <section id="tab-create" class="tab-view hidden">
+      <div class="grid-2" style="grid-template-columns: 1.15fr 0.85fr;">
+        <div class="card">
+          <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">
+            ✍️ Create Challenge for <span id="create-opponent-name" style="color: var(--gold);">Swati</span>
+          </h2>
+          <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Jitne chahe utne questions banayein, timer set karein, aur submit karein — opponent ko turant test with timer mil jayega!
+          </p>
+
+          <div class="grid-3 mb-2">
+            <div>
+              <label>Subject</label>
+              <select id="create-subject" onchange="populateChapterDropdown()">
+                <option value="Biology">🧬 Biology (13 Ch)</option>
+                <option value="Chemistry">⚗️ Chemistry (10 Ch)</option>
+              </select>
+            </div>
+            <div>
+              <label>NCERT Chapter</label>
+              <select id="create-chapter"></select>
+            </div>
+            <div>
+              <label>Test Timer (Minutes)</label>
+              <input id="create-duration" type="number" min="1" max="180" value="20" />
+            </div>
+          </div>
+
+          <div class="card card-sm mt-3" style="background: rgba(255,255,255,0.025);">
+            <div class="flex items-center justify-between mb-2">
+              <span style="font-weight: 700; font-size: 0.92rem;">Add Question</span>
+              <span class="badge badge-accent mono" id="draft-total-info">0 Qs • 0 Marks</span>
+            </div>
+            <div class="mb-2">
+              <label>Question Text (Hindi / English)</label>
+              <textarea id="q-input-text" placeholder="e.g., Explain double fertilization in angiosperms with labelled diagram..."></textarea>
+            </div>
+            <div class="grid-2 mb-2">
+              <div>
+                <label>Marks for this Question</label>
+                <input id="q-input-marks" type="number" min="1" max="20" value="3" />
+              </div>
+              <div>
+                <label>Type / Hint (Optional)</label>
+                <input id="q-input-tag" type="text" placeholder="e.g., Diagram / Reaction / Short" />
+              </div>
+            </div>
+            <button class="btn btn-ghost w-full" onclick="addDraftQuestion()">➕ Add Question to Paper</button>
+          </div>
+
+          <div id="draft-questions-list" class="mt-3"></div>
+
+          <button id="btn-submit-test" class="btn btn-primary w-full mt-3" onclick="submitTestToOpponent()" disabled>
+            🚀 Submit Test with Timer to Opponent
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 10px;">📤 Tests You Sent</h3>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Jo papers aapne opponent ke liye banaye hain (questions hidden until they start).
+          </p>
+          <div id="sent-tests-list" class="flex-col gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: ATTEMPT TEST ==================== -->
+    <section id="tab-attempt" class="tab-view hidden">
+      <!-- List of Incoming Tests -->
+      <div id="attempt-lobby">
+        <div class="card">
+          <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">⏱️ Incoming Tests for You</h2>
+          <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Rules: Test start hote hi timer chalega. Time up hote hi <b>questions turant gayab</b> ho jayenge!
+            Uske baad <b>5 min</b> me HD copy photos upload karein — warna <b>-5 marks penalty</b> lagega aur 5 extra min milenge.
+          </p>
+          <div id="incoming-tests-list" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- Active Test / Upload Arena -->
+      <div id="attempt-arena" class="hidden">
+        <!-- Sticky Countdown -->
+        <div class="timer-banner mb-3" id="arena-timer-box">
+          <div class="flex items-center justify-between mb-1" style="flex-wrap:wrap; gap:8px;">
+            <span id="arena-meta-badge" class="badge badge-bio">BIOLOGY</span>
+            <span id="arena-phase-label" class="badge badge-accent">WRITING PHASE — COPY PAR LIKHEIN</span>
+          </div>
+          <div id="arena-timer-digits" class="timer-digits mono">00:00</div>
+          <div id="arena-timer-sub" style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 6px;">
+            Time khatam hote hi questions disappear ho jayenge!
+          </div>
+        </div>
+
+        <!-- Phase A: Questions Visible -->
+        <div id="arena-questions-panel" class="card">
+          <div class="flex items-center justify-between mb-3" style="flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 id="arena-chapter-title" style="font-size: 1.15rem; font-weight: 800;">Chapter Name</h2>
+              <div style="font-size:0.8rem; color:var(--text-secondary);" id="arena-paper-info">Set by Opponent</div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="finishWritingEarly()">
+              ✅ Writing Complete → Upload Photos Now
+            </button>
+          </div>
+          <div id="arena-questions-container"></div>
+        </div>
+
+        <!-- Phase B: Questions Hidden -> HD Photo Upload -->
+        <div id="arena-upload-panel" class="card hidden">
+          <div id="arena-penalty-banner" class="penalty-alert hidden mb-3">
+            <div style="font-size: 1.1rem; font-weight: 800; color: #fb7185;">⚠️ 5 MINUTES EXPIRED — -5 MARKS PENALTY APPLIED!</div>
+            <div style="font-size: 0.84rem; color: var(--text-primary); margin-top: 4px;">
+              Aapko <b>5 extra minutes</b> diye gaye hain. Abhi turant apni copy ki HD photos submit karein!
+            </div>
+          </div>
+
+          <div class="text-center mb-3">
+            <span class="badge badge-danger mb-2">🔒 QUESTIONS HIDDEN (TIME OVER / WRITING DONE)</span>
+            <h2 style="font-size: 1.25rem; font-weight: 800;">📸 Upload HD Copy Answer Photos</h2>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
+              Camera ya Gallery se apni notebook ke sabhi pages ki clear HD photos select karein.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mb-3" style="flex-wrap: wrap;">
+            <label class="btn btn-primary" style="cursor:pointer; margin:0;">
+              📷 Take Photo / Select HD Images
+              <input id="hd-photo-input" type="file" accept="image/*" multiple class="hidden" onchange="handleHDPhotoUpload(event)" />
+            </label>
+          </div>
+
+          <div id="uploaded-photos-preview" class="photo-grid mb-3"></div>
+
+          <div class="mb-3">
+            <label>Student Note (Optional)</label>
+            <input id="submission-note" type="text" placeholder="e.g., All 5 answers written neatly on 3 pages" />
+          </div>
+
+          <button id="btn-final-photo-submit" class="btn btn-bio w-full" style="padding: 14px;" onclick="submitAnswerPhotos()" disabled>
+            📤 Final Submit HD Answer Sheet to Opponent
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: CHECK COPIES ==================== -->
+    <section id="tab-check" class="tab-view hidden">
+      <div class="card mb-3">
+        <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">📸 Check Opponent's HD Copy Sheets</h2>
+        <p style="font-size: 0.83rem; color: var(--text-secondary);">
+          Photo par click karke Full-HD Zoom &amp; Rotate me copy check karein, marks dalein (penalty auto-cut hogi), aur result submit karein!
+        </p>
+      </div>
+      <div id="check-list-container" class="flex-col gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB: RESULTS ==================== -->
+    <section id="tab-results" class="tab-view hidden">
+      <div class="card mb-3">
+        <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size: 1.2rem; font-weight: 800;">📊 Official Debate Results &amp; Percentages</h2>
+            <p style="font-size: 0.83rem; color: var(--text-secondary);">Checked tests with Net Marks, Penalties &amp; Percentage</p>
+          </div>
+          <select id="results-filter-subject" style="width:auto;" onchange="renderResults()">
+            <option value="ALL">All Subjects</option>
+            <option value="Biology">Biology Only</option>
+            <option value="Chemistry">Chemistry Only</option>
+          </select>
+        </div>
+      </div>
+      <div id="results-container" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== TAB: NCERT SYLLABUS ==================== -->
+    <section id="tab-syllabus" class="tab-view hidden">
+      <div class="card mb-3">
+        <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size: 1.2rem; font-weight: 800;">📚 NCERT Class 12 Complete Syllabus Tracker</h2>
+            <p style="font-size: 0.83rem; color: var(--text-secondary);">
+              Biology (13 Chapters) &amp; Chemistry (10 Chapters) — Battle complete hote hi auto-track hota hai ya manually tick karein.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <span class="badge badge-bio mono" id="syl-bio-badge">Bio: 0/13</span>
+            <span class="badge badge-chem mono" id="syl-chem-badge">Chem: 0/10</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.05rem; font-weight: 800; color: #34d399; margin-bottom: 10px;">🧬 Biology — 13 Chapters (NCERT)</h3>
+      <div id="syllabus-bio-grid" class="grid-3 mb-4"></div>
+
+      <h3 style="font-size: 1.05rem; font-weight: 800; color: #22d3ee; margin-bottom: 10px;">⚗️ Chemistry — 10 Chapters (NCERT)</h3>
+      <div id="syllabus-chem-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== TAB: SYNC & SETTINGS ==================== -->
+    <section id="tab-sync" class="tab-view hidden">
+      <div class="grid-2">
+        <!-- Method 1: WhatsApp / File Packet -->
+        <div class="card">
+          <span class="badge badge-bio mb-2">ZERO SETUP • WORKS ANYWHERE</span>
+          <h3 style="font-size: 1.1rem; font-weight: 800;">📲 WhatsApp / File Sync Packet</h3>
+          <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 6px 0 14px;">
+            Agar aap aur Swati alag-alag phones par hain aur Firebase setup nahi kiya hai, toh bas <b>Export Packet</b> karke file WhatsApp par bhej dein — dusra person <b>Import Packet</b> karega aur sab tests, HD photos aur results merge ho jayenge!
+          </p>
+          <div class="flex-col gap-2">
+            <button class="btn btn-primary w-full" onclick="exportSyncPacket()">⬇️ Export &amp; Share Battle Packet (.json)</button>
+            <label class="btn btn-ghost w-full" style="cursor:pointer; margin:0;">
+              ⬆️ Import Battle Packet from Opponent
+              <input type="file" accept=".json,.boardbattle" class="hidden" onchange="importSyncPacket(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Method 2: Live Firebase Cloud Auto-Sync -->
+        <div class="card">
+          <span class="badge badge-accent mb-2">AUTOMATIC LIVE SYNC (OPTIONAL)</span>
+          <h3 style="font-size: 1.1rem; font-weight: 800;">☁️ Live Cloud Auto-Sync (Firebase RTDB)</h3>
+          <p style="font-size: 0.81rem; color: var(--text-secondary); margin: 6px 0 12px;">
+            Free Firebase Realtime Database URL paste karein (Test Mode me) — dono phones par tests, HD photos &amp; results <b>automatic live sync</b> honge!
+          </p>
+          <label>Firebase Realtime Database URL</label>
+          <input id="cloud-url-input" type="url" placeholder="https://your-app-default-rtdb.firebaseio.com" class="mb-2" />
+          <label>Room Secret ID (Dono same rakhein)</label>
+          <input id="cloud-room-input" type="text" value="ashish-swati-board-2026" class="mb-2" />
+          <div class="flex gap-2">
+            <button class="btn btn-bio w-full" onclick="saveCloudConfig()">💾 Connect &amp; Sync Now</button>
+            <button class="btn btn-ghost" onclick="disconnectCloud()">Disconnect</button>
+          </div>
+        </div>
+
+        <!-- Passcodes Management -->
+        <div class="card">
+          <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 10px;">🔐 Change Player Passcodes</h3>
+          <div class="grid-2 mb-2">
+            <div>
+              <label>Ashish Roy New PIN</label>
+              <input id="pin-ashish-input" type="text" inputmode="numeric" placeholder="e.g. 1111" />
+            </div>
+            <div>
+              <label>Swati New PIN</label>
+              <input id="pin-swati-input" type="text" inputmode="numeric" placeholder="e.g. 2222" />
+            </div>
+          </div>
+          <button class="btn btn-primary w-full" onclick="savePasscodes()">Update Both Passcodes</button>
+        </div>
+
+        <!-- Danger / Reset -->
+        <div class="card">
+          <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">🧹 Data &amp; Storage Info</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+            LocalStorage usage: <span id="storage-usage-label" class="mono" style="color:#fff;">0 KB</span>.
+            Sabhi HD photos smart 1080p compression me save hoti hain taaki copy crystal clear dikhe.
+          </p>
+          <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ Reset Entire Arena Data</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== HD PHOTO LIGHTBOX ==================== -->
+  <div id="lightbox" class="hidden">
+    <div class="flex items-center justify-between w-full mb-2" style="max-width: 1100px;">
+      <span class="badge badge-bio">HD COPY VIEWER</span>
+      <div class="flex gap-2">
+        <button class="btn btn-ghost btn-sm" onclick="lightboxZoom(0.25)">🔍+</button>
+        <button class="btn btn-ghost btn-sm" onclick="lightboxZoom(-0.25)">🔍-</button>
+        <button class="btn btn-ghost btn-sm" onclick="lightboxRotate()">🔄 Rotate</button>
+        <button class="btn btn-danger btn-sm" onclick="closeLightbox()">✕ Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="HD Copy Photo" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script>
+    // ==================== NCERT CLASS 12 SYLLABUS ====================
+    const NCERT_SYLLABUS = {
+      Biology: [
+        "Sexual Reproduction in Flowering Plants",
+        "Human Reproduction",
+        "Reproductive Health",
+        "Principles of Inheritance and Variation",
+        "Molecular Basis of Inheritance",
+        "Evolution",
+        "Human Health and Disease",
+        "Microbes in Human Welfare",
+        "Biotechnology: Principles and Processes",
+        "Biotechnology and its Applications",
+        "Organisms and Populations",
+        "Ecosystem",
+        "Biodiversity and Conservation"
+      ],
+      Chemistry: [
+        "Solutions",
+        "Electrochemistry",
+        "Chemical Kinetics",
+        "The d- and f-Block Elements",
+        "Coordination Compounds",
+        "Haloalkanes and Haloarenes",
+        "Alcohols, Phenols and Ethers",
+        "Aldehydes, Ketones and Carboxylic Acids",
+        "Amines",
+        "Biomolecules"
+      ]
+    };
+
+    const PLAYERS = {
+      ashish: { id: "ashish", name: "Ashish Roy", initials: "AR", avatarClass: "avatar-ashish" },
+      swati:  { id: "swati",  name: "Swati",      initials: "SW", avatarClass: "avatar-swati" }
+    };
+
+    const STORAGE_KEY = "board_battle_pro_v1";
+    const CLOUD_KEY   = "board_battle_cloud_v1";
+
+    // ==================== STATE ====================
+    let state = {
+      passcodes: { ashish: "1111", swati: "2222" },
+      tests: [],        // { id, subject, chapterIndex, chapterName, createdBy, assignedTo, durationMin, questions:[{text,marks,tag}], createdAt, status, startedAt, writingEndedAt, uploadPhase1End, uploadPhase2End }
+      submissions: [],  // { id, testId, studentId, checkerId, photos:[dataUrl], note, submittedAt, penaltyMarks, lateLabel }
+      results: [],      // { id, testId, submissionId, subject, chapterIndex, chapterName, studentId, checkerId, rawMarks, penaltyMarks, netMarks, totalMarks, percentage, feedback, checkedAt }
+      manualSyllabusDone: { Biology: [], Chemistry: [] },
+      updatedAt: Date.now()
+    };
+
+    let currentUser = null; // 'ashish' | 'swati'
+    let selectedLoginId = "ashish";
+    let draftQuestions = [];
+    let activeAttemptTestId = null;
+    let activeUploadedPhotos = [];
+    let timerInterval = null;
+    let penaltySoundPlayedFor = {};
+    let cloudSyncInterval = null;
+    let lbScale = 1, lbRotation = 0;
+
+    // ==================== INIT & STORAGE ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            passcodes: { ...state.passcodes, ...(parsed.passcodes || {}) },
+            manualSyllabusDone: {
+              Biology: parsed.manualSyllabusDone?.Biology || [],
+              Chemistry: parsed.manualSyllabusDone?.Chemistry || []
+            }
+          };
+        }
+      } catch (e) {
+        console.error("Load error", e);
+      }
+    }
+
+    function saveState(syncToCloud = true) {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        toast("⚠️ Storage full! Please export backup & clear old heavy photos.", "danger");
+      }
+      updateStorageLabel();
+      if (syncToCloud) pushCloudState();
+    }
+
+    function getCloudConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(CLOUD_KEY) || "null");
+      } catch { return null; }
+    }
+
+    // ==================== AUDIO ALERT (NO EXTERNAL FILES) ====================
+    function playChime(type = "end") {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = type === "penalty" ? "sawtooth" : "sine";
+        osc.frequency.setValueAtTime(type === "penalty" ? 320 : 660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(type === "penalty" ? 180 : 880, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch {}
+    }
+
+    // ==================== TOAST ====================
+    function toast(msg) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    // ==================== LOGIN / LOGOUT ====================
+    function selectLoginPlayer(id) {
+      selectedLoginId = id;
+      document.getElementById("pick-ashish").className = "player-select-card" + (id === "ashish" ? " active-ashish" : "");
+      document.getElementById("pick-swati").className  = "player-select-card" + (id === "swati" ? " active-swati" : "");
+      document.getElementById("login-selected-name").textContent = PLAYERS[id].name;
+      document.getElementById("login-error").classList.add("hidden");
+      document.getElementById("login-passcode").value = "";
+      document.getElementById("login-passcode").focus();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById("login-passcode").value.trim();
+      if (pin === state.passcodes[selectedLoginId]) {
+        currentUser = selectedLoginId;
+        enterApp();
+      } else {
+        const err = document.getElementById("login-error");
+        err.textContent = `❌ Galat passcode for ${PLAYERS[selectedLoginId].name}!`;
+        err.classList.remove("hidden");
+      }
+    }
+
+    function enterApp() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+
+      const p = PLAYERS[currentUser];
+      document.getElementById("welcome-name").textContent = p.name;
+      const av = document.getElementById("header-avatar");
+      av.textContent = p.initials;
+      av.className = `avatar-circle ${p.avatarClass}`;
+      av.style.cssText = "width:42px; height:42px; font-size:0.95rem; margin:0;";
+
+      const opp = getOpponentId();
+      document.getElementById("create-opponent-name").textContent = PLAYERS[opp].name;
+      document.getElementById("today-date-badge").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+      populateChapterDropdown();
+      loadSettingsInputs();
+      renderAll();
+      resumeAnyActiveTest();
+      startCloudPollingIfConfigured();
+      toast(`Welcome back, ${p.name}!`);
+    }
+
+    function logout() {
+      stopTimer();
+      currentUser = null;
+      activeAttemptTestId = null;
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("login-passcode").value = "";
+    }
+
+    function switchPlayerQuick() {
+      const next = getOpponentId();
+      logout();
+      selectLoginPlayer(next);
+    }
+
+    function getOpponentId(id = currentUser) {
+      return id === "ashish" ? "swati" : "ashish";
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.tab === tabName);
+      });
+      renderAll();
+    }
+
+    function quickStartSet(subject) {
+      document.getElementById("create-subject").value = subject;
+      populateChapterDropdown();
+      switchTab("create");
+    }
+
+    // ==================== CREATE TEST (SET QUESTIONS) ====================
+    function populateChapterDropdown() {
+      const subj = document.getElementById("create-subject").value;
+      const sel = document.getElementById("create-chapter");
+      sel.innerHTML = NCERT_SYLLABUS[subj].map((ch, idx) =>
+        `<option value="${idx}">Ch ${idx + 1}: ${ch}</option>`
+      ).join("");
+    }
+
+    function addDraftQuestion() {
+      const text = document.getElementById("q-input-text").value.trim();
+      const marks = parseInt(document.getElementById("q-input-marks").value, 10) || 1;
+      const tag = document.getElementById("q-input-tag").value.trim();
+      if (!text) return toast("⚠️ Please enter a question first!");
+
+      draftQuestions.push({ text, marks, tag });
+      document.getElementById("q-input-text").value = "";
+      document.getElementById("q-input-tag").value = "";
+      renderDraftQuestions();
+    }
+
+    function removeDraftQuestion(idx) {
+      draftQuestions.splice(idx, 1);
+      renderDraftQuestions();
+    }
+
+    function renderDraftQuestions() {
+      const container = document.getElementById("draft-questions-list");
+      const totalMarks = draftQuestions.reduce((s, q) => s + q.marks, 0);
+      document.getElementById("draft-total-info").textContent = `${draftQuestions.length} Qs • ${totalMarks} Marks`;
+      document.getElementById("btn-submit-test").disabled = draftQuestions.length === 0;
+
+      if (!draftQuestions.length) {
+        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.84rem; padding:14px;">No questions added yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = draftQuestions.map((q, i) => `
+        <div class="q-item flex justify-between items-center gap-2">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600;">
+              <span class="mono" style="color:var(--gold);">Q${i + 1}.</span> ${escapeHtml(q.text)}
+            </div>
+            <div class="flex gap-1 mt-1">
+              <span class="badge badge-accent mono">${q.marks} Marks</span>
+              ${q.tag ? `<span class="badge badge-ghost" style="background:rgba(255,255,255,0.06);">${escapeHtml(q.tag)}</span>` : ""}
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeDraftQuestion(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function submitTestToOpponent() {
+      if (!draftQuestions.length) return;
+      const subject = document.getElementById("create-subject").value;
+      const chapterIndex = parseInt(document.getElementById("create-chapter").value, 10);
+      const chapterName = NCERT_SYLLABUS[subject][chapterIndex];
+      const durationMin = Math.max(1, parseInt(document.getElementById("create-duration").value, 10) || 15);
+
+      const newTest = {
+        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        subject,
+        chapterIndex,
+        chapterName,
+        createdBy: currentUser,
+        assignedTo: getOpponentId(),
+        durationMin,
+        questions: [...draftQuestions],
+        createdAt: Date.now(),
+        status: "pending", // pending | active | submitted | checked
+        startedAt: null,
+        writingEndedAt: null,
+        uploadPhase1End: null,
+        uploadPhase2End: null
+      };
+
+      state.tests.unshift(newTest);
+      saveState();
+      draftQuestions = [];
+      renderDraftQuestions();
+      renderAll();
+      toast(`🚀 Test submitted to ${PLAYERS[newTest.assignedTo].name} (${durationMin} mins)!`);
+    }
+
+    function renderSentTests() {
+      const box = document.getElementById("sent-tests-list");
+      const sent = state.tests.filter(t => t.createdBy === currentUser);
+      if (!sent.length) {
+        box.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem;">Aapne abhi tak koi test nahi bheja hai.</div>`;
+        return;
+      }
+      box.innerHTML = sent.map(t => {
+        const total = t.questions.reduce((s, q) => s + q.marks, 0);
+        const statusMap = {
+          pending: `<span class="badge badge-gold">Waiting for ${PLAYERS[t.assignedTo].name}</span>`,
+          active: `<span class="badge badge-danger">Writing Live Now!</span>`,
+          submitted: `<span class="badge badge-accent">Submitted — Ready to Check</span>`,
+          checked: `<span class="badge badge-bio">Checked ✓</span>`
+        };
+        return `
+          <div class="q-item">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="badge ${t.subject === 'Biology' ? 'badge-bio' : 'badge-chem'}">${t.subject} • Ch ${t.chapterIndex + 1}</span>
+              ${statusMap[t.status] || ""}
+            </div>
+            <div style="font-weight:700; font-size:0.92rem;">${escapeHtml(t.chapterName)}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+              ${t.questions.length} Qs • ${total} Marks • ⏱️ ${t.durationMin} Mins
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== ATTEMPT TEST & ANTI-CHEAT TIMER ====================
+    function renderAttemptLobby() {
+      const list = document.getElementById("incoming-tests-list");
+      const incoming = state.tests.filter(t => t.assignedTo === currentUser && (t.status === "pending" || t.status === "active"));
+
+      if (!incoming.length) {
+        list.innerHTML = `
+          <div class="stat-box w-full" style="grid-column: 1 / -1; text-align:center; padding:28px;">
+            <div style="font-size:1.4rem;">🎉</div>
+            <div style="font-weight:700; margin-top:6px;">Koi pending test nahi hai!</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
+              ${PLAYERS[getOpponentId()].name} jab questions set karke submit karengi/karenge, test yahan timer ke sath dikhega.
+            </div>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = incoming.map(t => {
+        const total = t.questions.reduce((s, q) => s + q.marks, 0);
+        const isActive = t.status === "active";
+        return `
+          <div class="card card-sm" style="background:rgba(255,255,255,0.03);">
+            <div class="flex items-center justify-between mb-2">
+              <span class="badge ${t.subject === 'Biology' ? 'badge-bio' : 'badge-chem'}">${t.subject} • Ch ${t.chapterIndex + 1}</span>
+              <span class="badge badge-gold mono">⏱️ ${t.durationMin} MINS</span>
+            </div>
+            <h3 style="font-weight:800; font-size:1rem;">${escapeHtml(t.chapterName)}</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin: 6px 0 12px;">
+              Set by <b>${PLAYERS[t.createdBy].name}</b> • ${t.questions.length} Questions • ${total} Marks
+            </p>
+            <button class="btn ${isActive ? 'btn-danger' : 'btn-primary'} w-full" onclick="startTest('${t.id}')">
+              ${isActive ? '🔥 Resume Live Test' : '▶️ Start Test Now (Timer Begins)'}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resumeAnyActiveTest() {
+      const live = state.tests.find(t => t.assignedTo === currentUser && t.status === "active");
+      if (live) {
+        activeAttemptTestId = live.id;
+        openAttemptArena(live);
+      }
+    }
+
+    function startTest(testId) {
+      const test = state.tests.find(t => t.id === testId);
+      if (!test) return;
+
+      if (test.status === "pending") {
+        if (!confirm(`⚠️ Ready to start?\n\nSubject: ${test.subject} (Ch ${test.chapterIndex + 1})\nTime Limit: ${test.durationMin} Minutes\n\nTime khatam hote hi questions TURANT gayab ho jayenge aur 5 min me HD copy photo upload karni hogi!`)) {
+          return;
+        }
+        const now = Date.now();
+        test.status = "active";
+        test.startedAt = now;
+        // Phase 1 upload window starts automatically when main timer expires
+        const mainEnd = now + test.durationMin * 60 * 1000;
+        test.uploadPhase1End = mainEnd + 5 * 60 * 1000;
+        test.uploadPhase2End = mainEnd + 10 * 60 * 1000;
+        saveState();
+      }
+
+      activeAttemptTestId = test.id;
+      activeUploadedPhotos = [];
+      switchTab("attempt");
+      openAttemptArena(test);
+    }
+
+    function openAttemptArena(test) {
+      document.getElementById("attempt-lobby").classList.add("hidden");
+      document.getElementById("attempt-arena").classList.remove("hidden");
+
+      const badge = document.getElementById("arena-meta-badge");
+      badge.textContent = `${test.subject.toUpperCase()} • CH ${test.chapterIndex + 1}`;
+      badge.className = `badge ${test.subject === "Biology" ? "badge-bio" : "badge-chem"}`;
+
+      document.getElementById("arena-chapter-title").textContent = test.chapterName;
+      const total = test.questions.reduce((s, q) => s + q.marks, 0);
+      document.getElementById("arena-paper-info").textContent =
+        `Set by ${PLAYERS[test.createdBy].name} • ${test.questions.length} Questions • Total ${total} Marks`;
+
+      // Render questions (only displayed while writing phase is active)
+      document.getElementById("arena-questions-container").innerHTML = test.questions.map((q, i) => `
+        <div class="q-item">
+          <div class="flex items-center justify-between mb-1">
+            <span class="mono" style="color:var(--gold); font-weight:800;">Question ${i + 1}</span>
+            <span class="badge badge-accent mono">${q.marks} Marks</span>
+          </div>
+          <div style="font-size:0.98rem; line-height:1.55;">${escapeHtml(q.text)}</div>
+          ${q.tag ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Hint/Type: ${escapeHtml(q.tag)}</div>` : ""}
+        </div>
+      `).join("");
+
+      renderUploadedPhotosPreview();
+      startArenaTicker();
+    }
+
+    function finishWritingEarly() {
+      const test = state.tests.find(t => t.id === activeAttemptTestId);
+      if (!test) return;
+      if (!confirm("Kya aapne sabhi answers copy par likh liye hain? Questions hide ho jayenge aur 5-minute HD photo upload shuru hoga.")) return;
+
+      const now = Date.now();
+      test.writingEndedAt = now;
+      test.uploadPhase1End = now + 5 * 60 * 1000;
+      test.uploadPhase2End = now + 10 * 60 * 1000;
+      saveState();
+      playChime("end");
+      updateArenaTick();
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startArenaTicker() {
+      stopTimer();
+      updateArenaTick();
+      timerInterval = setInterval(updateArenaTick, 1000);
+    }
+
+    function updateArenaTick() {
+      const test = state.tests.find(t => t.id === activeAttemptTestId);
+      if (!test || test.status !== "active") {
+        stopTimer();
+        return;
+      }
+
+      const now = Date.now();
+      const naturalMainEnd = test.startedAt + test.durationMin * 60 * 1000;
+      const writingEnd = test.writingEndedAt ? Math.min(test.writingEndedAt, naturalMainEnd) : naturalMainEnd;
+
+      const digitsEl = document.getElementById("arena-timer-digits");
+      const phaseEl  = document.getElementById("arena-phase-label");
+      const subEl    = document.getElementById("arena-timer-sub");
+      const qPanel   = document.getElementById("arena-questions-panel");
+      const upPanel  = document.getElementById("arena-upload-panel");
+      const penBanner = document.getElementById("arena-penalty-banner");
+
+      if (now < writingEnd) {
+        // PHASE 0: Writing Test (Questions Visible)
+        const remSec = Math.ceil((writingEnd - now) / 1000);
+        digitsEl.textContent = formatMMSS(remSec);
+        digitsEl.className = "timer-digits mono" + (remSec <= 60 ? " timer-urgent" : "");
+        phaseEl.textContent = "✍️ WRITING PHASE — COPY PAR LIKHEIN";
+        phaseEl.className = "badge badge-accent";
+        subEl.textContent = "Time up hote hi questions TURANT gayab ho jayenge!";
+        qPanel.classList.remove("hidden");
+        upPanel.classList.add("hidden");
+      } else {
+        // QUESTIONS IMMEDIATELY VANISH!
+        if (!qPanel.classList.contains("hidden")) {
+          qPanel.classList.add("hidden");
+          document.getElementById("arena-questions-container").innerHTML = ""; // Hard remove from DOM!
+          upPanel.classList.remove("hidden");
+          playChime("end");
+          toast("⏰ TIME UP! Questions hidden — 5 min me HD photos submit karein!");
+        }
+
+        if (now < test.uploadPhase1End) {
+          // PHASE 1: First 5 Minutes (0 Penalty)
+          const remSec = Math.ceil((test.uploadPhase1End - now) / 1000);
+          digitsEl.textContent = formatMMSS(remSec);
+          digitsEl.className = "timer-digits mono timer-grace";
+          phaseEl.textContent = "📸 PHOTO UPLOAD WINDOW (5 MIN • NO PENALTY)";
+          phaseEl.className = "badge badge-gold";
+          subEl.textContent = "In 5 minutes me HD photo submit karein, warna -5 marks penalty lagega!";
+          penBanner.classList.add("hidden");
+        } else if (now < test.uploadPhase2End) {
+          // PHASE 2: -5 Penalty Applied + Extra 5 Minutes!
+          if (!penaltySoundPlayedFor[test.id]) {
+            penaltySoundPlayedFor[test.id] = true;
+            playChime("penalty");
+            toast("⚠️ 5 min over! -5 Marks Penalty applied — 5 extra minutes mile hain!");
+          }
+          const remSec = Math.ceil((test.uploadPhase2End - now) / 1000);
+          digitsEl.textContent = formatMMSS(remSec);
+          digitsEl.className = "timer-digits mono timer-urgent";
+          phaseEl.textContent = "🚨 EXTRA 5 MIN GRACE (-5 PENALTY ACTIVE)";
+          phaseEl.className = "badge badge-danger";
+          subEl.textContent = "-5 Number cut ho chuke hain! Jaldi se is extra 5 min me submit karein.";
+          penBanner.classList.remove("hidden");
+        } else {
+          // PHASE 3: Grace Window also ended -> Late submission still tagged -5
+          digitsEl.textContent = "00:00";
+          digitsEl.className = "timer-digits mono timer-urgent";
+          phaseEl.textContent = "🚨 GRACE TIME OVER (-5 PENALTY)";
+          phaseEl.className = "badge badge-danger";
+          subEl.textContent = "Extra 5 min bhi khatam — abhi turant submit karein (-5 penalty applied).";
+          penBanner.classList.remove("hidden");
+        }
+      }
+    }
+
+    // ==================== HD PHOTO COMPRESSION & UPLOAD ====================
+    async function handleHDPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      toast("✨ Processing Full-HD crisp photos...");
+
+      for (const file of files) {
+        try {
+          const hdDataUrl = await compressToFullHD(file, 1920, 0.88);
+          activeUploadedPhotos.push(hdDataUrl);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      event.target.value = "";
+      renderUploadedPhotosPreview();
+    }
+
+    function compressToFullHD(file, maxDim = 1920, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeUploadedPhoto(idx) {
+      activeUploadedPhotos.splice(idx, 1);
+      renderUploadedPhotosPreview();
+    }
+
+    function renderUploadedPhotosPreview() {
+      const grid = document.getElementById("uploaded-photos-preview");
+      document.getElementById("btn-final-photo-submit").disabled = activeUploadedPhotos.length === 0;
+
+      if (!activeUploadedPhotos.length) {
+        grid.innerHTML = "";
+        return;
+      }
+      grid.innerHTML = activeUploadedPhotos.map((src, i) => `
+        <div class="photo-thumb" onclick="openLightbox('${src}')">
+          <img src="${src}" alt="Copy Page ${i + 1}" />
+          <span class="photo-hd-tag">HD • Page ${i + 1}</span>
+          <button class="photo-remove" onclick="event.stopPropagation(); removeUploadedPhoto(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function submitAnswerPhotos() {
+      const test = state.tests.find(t => t.id === activeAttemptTestId);
+      if (!test || !activeUploadedPhotos.length) return;
+
+      const now = Date.now();
+      let penaltyMarks = 0;
+      let lateLabel = "On Time (0 Penalty)";
+
+      if (now > test.uploadPhase1End && now <= test.uploadPhase2End) {
+        penaltyMarks = 5;
+        lateLabel = "Submitted in Extra 5 Min (-5 Marks Penalty)";
+      } else if (now > test.uploadPhase2End) {
+        penaltyMarks = 5;
+        lateLabel = "Submitted After Grace Window (-5 Marks Penalty)";
+      }
+
+      const submission = {
+        id: "sub_" + Date.now(),
+        testId: test.id,
+        studentId: currentUser,
+        checkerId: test.createdBy,
+        photos: [...activeUploadedPhotos],
+        note: document.getElementById("submission-note").value.trim(),
+        submittedAt: now,
+        penaltyMarks,
+        lateLabel
+      };
+
+      test.status = "submitted";
+      state.submissions.unshift(submission);
+      saveState();
+
+      stopTimer();
+      activeAttemptTestId = null;
+      activeUploadedPhotos = [];
+      document.getElementById("submission-note").value = "";
+      document.getElementById("attempt-arena").classList.add("hidden");
+      document.getElementById("attempt-lobby").classList.remove("hidden");
+      renderAll();
+
+      toast(penaltyMarks > 0
+        ? `📤 Submitted with -5 Penalty! ${PLAYERS[test.createdBy].name} ab copy check karenge.`
+        : `🎉 HD Answer Sheet On-Time Submitted to ${PLAYERS[test.createdBy].name}!`
+      );
+      switchTab("dashboard");
+    }
+
+    // ==================== CHECK COPIES & SUBMIT RESULT ====================
+    function renderCheckCopies() {
+      const box = document.getElementById("check-list-container");
+      const toCheck = state.submissions.filter(s => {
+        const test = state.tests.find(t => t.id === s.testId);
+        return s.checkerId === currentUser && test && test.status === "submitted";
+      });
+
+      if (!toCheck.length) {
+        box.innerHTML = `
+          <div class="card text-center" style="padding:34px;">
+            <div style="font-size:1.5rem;">✅</div>
+            <div style="font-weight:800; margin-top:6px;">Sabhi copies checked hain!</div>
+            <div style="font-size:0.83rem; color:var(--text-secondary); margin-top:4px;">
+              Jab ${PLAYERS[getOpponentId()].name} apni copy ki HD photos submit karengi/karenge, wo yahan check karne ke liye dikhengi.
+            </div>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = toCheck.map(sub => {
+        const test = state.tests.find(t => t.id === sub.testId);
+        const totalMarks = test.questions.reduce((a, b) => a + b.marks, 0);
+        return `
+          <div class="card">
+            <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex items-center gap-2">
+                <span class="badge ${test.subject === 'Biology' ? 'badge-bio' : 'badge-chem'}">${test.subject} • Ch ${test.chapterIndex + 1}</span>
+                <span class="badge ${sub.penaltyMarks > 0 ? 'badge-danger' : 'badge-bio'}">${sub.lateLabel}</span>
+              </div>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">Student: <b>${PLAYERS[sub.studentId].name}</b></span>
+            </div>
+
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">${escapeHtml(test.chapterName)}</h3>
+
+            <div class="q-item mb-3">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">ORIGINAL QUESTIONS (Total: ${totalMarks} Marks)</div>
+              ${test.questions.map((q, i) => `
+                <div style="font-size:0.85rem; margin-bottom:4px;">
+                  <b>Q${i + 1} (${q.marks}m):</b> ${escapeHtml(q.text)}
+                </div>
+              `).join("")}
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">
+              📸 HD ANSWER PHOTOS (Tap any photo to Zoom &amp; Rotate)
+            </div>
+            <div class="photo-grid mb-3">
+              ${sub.photos.map((src, i) => `
+                <div class="photo-thumb" onclick="openLightbox('${src}')">
+                  <img src="${src}" alt="Answer Page ${i + 1}" />
+                  <span class="photo-hd-tag">HD • Page ${i + 1}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            ${sub.note ? `<div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">📝 Student Note: <i>${escapeHtml(sub.note)}</i></div>` : ""}
+
+            <div class="card card-sm" style="background:rgba(255,255,255,0.03);">
+              <div class="grid-3 mb-2">
+                <div>
+                  <label>Marks Obtained (Out of ${totalMarks})</label>
+                  <input id="grade-raw-${sub.id}" type="number" min="0" max="${totalMarks}" step="0.5" placeholder="e.g. ${totalMarks}" oninput="previewGrade('${sub.id}', ${totalMarks}, ${sub.penaltyMarks})" />
+                </div>
+                <div>
+                  <label>Auto Penalty</label>
+                  <input type="text" value="-${sub.penaltyMarks} Marks" disabled style="color:${sub.penaltyMarks > 0 ? '#fb7185' : '#34d399'}; font-weight:800;" />
+                </div>
+                <div>
+                  <label>Final Net Score &amp; %</label>
+                  <input id="grade-preview-${sub.id}" type="text" value="Enter marks..." disabled style="font-weight:800; color:var(--gold);" />
+                </div>
+              </div>
+              <div class="mb-2">
+                <label>Checker Remarks / Feedback</label>
+                <input id="grade-fb-${sub.id}" type="text" placeholder="e.g., Diagrams bahut acche banaye hain!" />
+              </div>
+              <button class="btn btn-bio w-full" onclick="submitCheckedResult('${sub.id}')">
+                ✅ Submit Official Result &amp; Percentage
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function previewGrade(subId, totalMarks, penalty) {
+      const raw = parseFloat(document.getElementById(`grade-raw-${subId}`).value);
+      const out = document.getElementById(`grade-preview-${subId}`);
+      if (isNaN(raw)) {
+        out.value = "Enter marks...";
+        return;
+      }
+      const clampedRaw = Math.min(totalMarks, Math.max(0, raw));
+      const net = clampedRaw - penalty;
+      const pct = ((net / totalMarks) * 100).toFixed(1);
+      out.value = `${net}/${totalMarks} (${pct}%)`;
+    }
+
+    function submitCheckedResult(subId) {
+      const sub = state.submissions.find(s => s.id === subId);
+      const test = state.tests.find(t => t.id === sub.testId);
+      const totalMarks = test.questions.reduce((a, b) => a + b.marks, 0);
+      const rawVal = parseFloat(document.getElementById(`grade-raw-${subId}`).value);
+
+      if (isNaN(rawVal) || rawVal < 0 || rawVal > totalMarks) {
+        return toast(`⚠️ Please enter valid marks between 0 and ${totalMarks}`);
+      }
+
+      const netMarks = Number((rawVal - sub.penaltyMarks).toFixed(1));
+      const percentage = Number(((netMarks / totalMarks) * 100).toFixed(1));
+      const feedback = document.getElementById(`grade-fb-${subId}`).value.trim();
+
+      const result = {
+        id: "res_" + Date.now(),
+        testId: test.id,
+        submissionId: sub.id,
+        subject: test.subject,
+        chapterIndex: test.chapterIndex,
+        chapterName: test.chapterName,
+        studentId: sub.studentId,
+        checkerId: currentUser,
+        rawMarks: rawVal,
+        penaltyMarks: sub.penaltyMarks,
+        netMarks,
+        totalMarks,
+        percentage,
+        feedback,
+        checkedAt: Date.now()
+      };
+
+      test.status = "checked";
+      state.results.unshift(result);
+      saveState();
+      renderAll();
+      toast(`🏆 Result published for ${PLAYERS[sub.studentId].name}: ${percentage}%!`);
+    }
+
+    // ==================== RESULTS TAB ====================
+    function renderResults() {
+      const filter = document.getElementById("results-filter-subject").value;
+      const box = document.getElementById("results-container");
+      const list = state.results.filter(r => filter === "ALL" || r.subject === filter);
+
+      if (!list.length) {
+        box.innerHTML = `<div class="card text-center" style="grid-column:1/-1; color:var(--text-muted); padding:32px;">Abhi koi checked result nahi hai.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(r => {
+        const sub = state.submissions.find(s => s.id === r.submissionId);
+        return `
+          <div class="card">
+            <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:8px;">
+              <span class="badge ${r.subject === 'Biology' ? 'badge-bio' : 'badge-chem'}">${r.subject} • Ch ${r.chapterIndex + 1}</span>
+              <span class="badge ${r.studentId === 'ashish' ? 'badge-ashish' : 'badge-swati'}">Student: ${PLAYERS[r.studentId].name}</span>
+            </div>
+            <h3 style="font-size:1rem; font-weight:800;">${escapeHtml(r.chapterName)}</h3>
+
+            <div class="flex items-center justify-between mt-3 mb-2" style="background:rgba(255,255,255,0.03); padding:14px; border-radius:12px;">
+              <div>
+                <div style="font-size:0.74rem; color:var(--text-secondary);">NET SCORE</div>
+                <div class="mono" style="font-size:1.35rem; font-weight:800;">${r.netMarks} / ${r.totalMarks}</div>
+                <div style="font-size:0.74rem; color:${r.penaltyMarks > 0 ? '#fb7185' : '#34d399'};">
+                  Raw: ${r.rawMarks} ${r.penaltyMarks > 0 ? `• Penalty: -${r.penaltyMarks}` : "• No Penalty"}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem; color:var(--text-secondary);">PERCENTAGE</div>
+                <div class="mono" style="font-size:1.85rem; font-weight:800; color:${r.percentage >= 75 ? '#34d399' : r.percentage >= 50 ? '#fbbf24' : '#fb7185'};">
+                  ${r.percentage}%
+                </div>
+              </div>
+            </div>
+
+            ${r.feedback ? `<div style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:10px;">💬 <b>${PLAYERS[r.checkerId].name}:</b> ${escapeHtml(r.feedback)}</div>` : ""}
+
+            ${sub && sub.photos?.length ? `
+              <div class="flex gap-1" style="flex-wrap:wrap;">
+                ${sub.photos.map((src, i) => `<button class="btn btn-ghost btn-sm" onclick="openLightbox('${src}')">🖼️ Page ${i + 1}</button>`).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== NCERT SYLLABUS TRACKER ====================
+    function isChapterCompleted(subject, idx) {
+      const hasResult = state.results.some(r => r.subject === subject && r.chapterIndex === idx);
+      const manual = state.manualSyllabusDone[subject].includes(idx);
+      return hasResult || manual;
+    }
+
+    function toggleChapterDone(subject, idx) {
+      const arr = state.manualSyllabusDone[subject];
+      const pos = arr.indexOf(idx);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(idx);
+      saveState();
+      renderAll();
+    }
+
+    function renderSyllabus() {
+      ["Biology", "Chemistry"].forEach(subj => {
+        const grid = document.getElementById(subj === "Biology" ? "syllabus-bio-grid" : "syllabus-chem-grid");
+        let doneCount = 0;
+
+        grid.innerHTML = NCERT_SYLLABUS[subj].map((ch, idx) => {
+          const done = isChapterCompleted(subj, idx);
+          if (done) doneCount++;
+          const ashRes = state.results.filter(r => r.subject === subj && r.chapterIndex === idx && r.studentId === "ashish");
+          const swaRes = state.results.filter(r => r.subject === subj && r.chapterIndex === idx && r.studentId === "swati");
+          const ashBest = ashRes.length ? Math.max(...ashRes.map(x => x.percentage)) + "%" : "—";
+          const swaBest = swaRes.length ? Math.max(...swaRes.map(x => x.percentage)) + "%" : "—";
+
+          return `
+            <div class="chapter-card ${done ? 'chapter-done' : ''}">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="badge ${subj === 'Biology' ? 'badge-bio' : 'badge-chem'} mono">CH ${idx + 1}</span>
+                  <span style="font-size:0.75rem; font-weight:800; color:${done ? '#34d399' : 'var(--text-muted)'};">
+                    ${done ? '✓ DONE' : 'PENDING'}
+                  </span>
+                </div>
+                <div style="font-weight:700; font-size:0.93rem;">${ch}</div>
+              </div>
+              <div class="flex items-center justify-between" style="border-top:1px solid var(--border-subtle); padding-top:8px;">
+                <span style="font-size:0.74rem; color:var(--text-secondary);">AR: <b>${ashBest}</b> • SW: <b>${swaBest}</b></span>
+                <button class="btn btn-ghost btn-sm" onclick="toggleChapterDone('${subj}', ${idx})">
+                  ${done ? 'Unmark' : 'Mark Done'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const total = NCERT_SYLLABUS[subj].length;
+        const badge = document.getElementById(subj === "Biology" ? "syl-bio-badge" : "syl-chem-badge");
+        badge.textContent = `${subj === "Biology" ? "Bio" : "Chem"}: ${doneCount}/${total}`;
+      });
+    }
+
+    // ==================== DASHBOARD & STATS ====================
+    function computePlayerStats(playerId) {
+      const myRes = state.results.filter(r => r.studentId === playerId);
+      const bioRes = myRes.filter(r => r.subject === "Biology");
+      const chemRes = myRes.filter(r => r.subject === "Chemistry");
+      const avg = arr => arr.length ? (arr.reduce((s, r) => s + r.percentage, 0) / arr.length).toFixed(1) : "0";
+      const penalties = state.submissions.filter(s => s.studentId === playerId && s.penaltyMarks > 0).length;
+      return {
+        overallAvg: avg(myRes),
+        bioAvg: avg(bioRes),
+        chemAvg: avg(chemRes),
+        penalties
+      };
+    }
+
+    function computeWins() {
+      // Compare latest/matching chapter battles between Ashish and Swati
+      let ashishWins = 0, swatiWins = 0, matchedBattles = 0;
+      ["Biology", "Chemistry"].forEach(subj => {
+        NCERT_SYLLABUS[subj].forEach((_, idx) => {
+          const a = state.results.find(r => r.subject === subj && r.chapterIndex === idx && r.studentId === "ashish");
+          const s = state.results.find(r => r.subject === subj && r.chapterIndex === idx && r.studentId === "swati");
+          if (a && s) {
+            matchedBattles++;
+            if (a.percentage > s.percentage) ashishWins++;
+            else if (s.percentage > a.percentage) swatiWins++;
+          }
+        });
+      });
+      return { ashishWins, swatiWins, matchedBattles };
+    }
+
+    function renderDashboard() {
+      const aStats = computePlayerStats("ashish");
+      const sStats = computePlayerStats("swati");
+      const wins   = computeWins();
+
+      document.getElementById("dash-ashish-avg").textContent = `${aStats.overallAvg}% Avg`;
+      document.getElementById("dash-ashish-wins").textContent = `${wins.ashishWins} Wins`;
+      document.getElementById("dash-ashish-sub").textContent = `Bio: ${aStats.bioAvg}% • Chem: ${aStats.chemAvg}% • Penalties: ${aStats.penalties}`;
+
+      document.getElementById("dash-swati-avg").textContent = `${sStats.overallAvg}% Avg`;
+      document.getElementById("dash-swati-wins").textContent = `${wins.swatiWins} Wins`;
+      document.getElementById("dash-swati-sub").textContent = `Bio: ${sStats.bioAvg}% • Chem: ${sStats.chemAvg}% • Penalties: ${sStats.penalties}`;
+
+      document.getElementById("dash-total-battles").textContent = `${state.results.length} Checked`;
+
+      // Syllabus KPIs
+      const bioDone = NCERT_SYLLABUS.Biology.filter((_, i) => isChapterCompleted("Biology", i)).length;
+      const chemDone = NCERT_SYLLABUS.Chemistry.filter((_, i) => isChapterCompleted("Chemistry", i)).length;
+      document.getElementById("kpi-bio-done").textContent = bioDone;
+      document.getElementById("kpi-bio-bar").style.width = `${(bioDone / 13) * 100}%`;
+      document.getElementById("kpi-chem-done").textContent = chemDone;
+      document.getElementById("kpi-chem-bar").style.width = `${(chemDone / 10) * 100}%`;
+
+      // Pending Badges
+      const pendingTests = state.tests.filter(t => t.assignedTo === currentUser && (t.status === "pending" || t.status === "active")).length;
+      const pendingChecks = state.submissions.filter(s => {
+        const test = state.tests.find(t => t.id === s.testId);
+        return s.checkerId === currentUser && test && test.status === "submitted";
+      }).length;
+
+      document.getElementById("kpi-pending-tests").textContent = pendingTests;
+      document.getElementById("kpi-pending-checks").textContent = pendingChecks;
+
+      const bTests = document.getElementById("badge-pending-tests");
+      bTests.textContent = pendingTests;
+      bTests.classList.toggle("hidden", pendingTests === 0);
+
+      const bChecks = document.getElementById("badge-pending-checks");
+      bChecks.textContent = pendingChecks;
+      bChecks.classList.toggle("hidden", pendingChecks === 0);
+
+      // Today's Evening Flow
+      const startOfDay = new Date().setHours(0, 0, 0, 0);
+      const todayBio = state.tests.filter(t => t.subject === "Biology" && t.createdAt >= startOfDay);
+      const todayChem = state.tests.filter(t => t.subject === "Chemistry" && t.createdAt >= startOfDay);
+
+      document.getElementById("round1-status").textContent = todayBio.length ? `${todayBio.length} Test Active/Done Today` : "Ready to Start";
+      document.getElementById("round2-status").textContent = todayChem.length ? `${todayChem.length} Test Active/Done Today` : "After Biology Round";
+
+      // Recent Feed
+      const feed = document.getElementById("recent-feed");
+      if (!state.results.length) {
+        feed.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem; padding:20px 0; text-align:center;">Abhi koi battle complete nahi hua. "Set Questions" se aaj ka pehla challenge bhejein!</div>`;
+      } else {
+        feed.innerHTML = state.results.slice(0, 4).map(r => `
+          <div class="q-item flex items-center justify-between" style="margin-bottom:0;">
+            <div>
+              <div style="font-weight:700; font-size:0.88rem;">${PLAYERS[r.studentId].name} • ${r.subject} Ch ${r.chapterIndex + 1}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary);">${escapeHtml(r.chapterName)}</div>
+            </div>
+            <span class="badge ${r.percentage >= 75 ? 'badge-bio' : 'badge-gold'} mono">${r.percentage}%</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderAll() {
+      if (!currentUser) return;
+      renderDashboard();
+      renderDraftQuestions();
+      renderSentTests();
+      renderAttemptLobby();
+      renderCheckCopies();
+      renderResults();
+      renderSyllabus();
+      updateStorageLabel();
+    }
+
+    // ==================== LIGHTBOX HD VIEWER ====================
+    function openLightbox(src) {
+      lbScale = 1;
+      lbRotation = 0;
+      const img = document.getElementById("lightbox-img");
+      img.src = src;
+      applyLightboxTransform();
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    function lightboxZoom(delta) {
+      lbScale = Math.min(3, Math.max(0.5, lbScale + delta));
+      applyLightboxTransform();
+    }
+
+    function lightboxRotate() {
+      lbRotation = (lbRotation + 90) % 360;
+      applyLightboxTransform();
+    }
+
+    function applyLightboxTransform() {
+      document.getElementById("lightbox-img").style.transform = `scale(${lbScale}) rotate(${lbRotation}deg)`;
+    }
+
+    // ==================== SYNC: WHATSAPP PACKET & FIREBASE RTDB ====================
+    function mergeIncomingState(remote) {
+      if (!remote) return;
+      const mergeById = (localArr, remoteArr) => {
+        const map = new Map();
+        [...localArr, ...(remoteArr || [])].forEach(item => {
+          const existing = map.get(item.id);
+          if (!existing) map.set(item.id, item);
+          else {
+            // Keep more advanced test status if merging tests
+            const rank = { pending: 1, active: 2, submitted: 3, checked: 4 };
+            if ((rank[item.status] || 0) >= (rank[existing.status] || 0)) {
+              map.set(item.id, item);
+            }
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => (b.createdAt || b.submittedAt || b.checkedAt || 0) - (a.createdAt || a.submittedAt || a.checkedAt || 0));
+      };
+
+      state.tests = mergeById(state.tests, remote.tests);
+      state.submissions = mergeById(state.submissions, remote.submissions);
+      state.results = mergeById(state.results, remote.results);
+      state.manualSyllabusDone = {
+        Biology: Array.from(new Set([...(state.manualSyllabusDone.Biology || []), ...(remote.manualSyllabusDone?.Biology || [])])),
+        Chemistry: Array.from(new Set([...(state.manualSyllabusDone.Chemistry || []), ...(remote.manualSyllabusDone?.Chemistry || [])]))
+      };
+      if (remote.passcodes) {
+        state.passcodes = { ...state.passcodes, ...remote.passcodes };
+      }
+    }
+
+    function exportSyncPacket() {
+      const dataStr = JSON.stringify(state);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `BoardBattle_${PLAYERS[currentUser].name.replace(/\s+/g, "")}_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("📦 Packet downloaded! Ab is file ko WhatsApp par bhej dein.");
+    }
+
+    function importSyncPacket(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const remote = JSON.parse(e.target.result);
+          mergeIncomingState(remote);
+          saveState();
+          renderAll();
+          toast("✅ Battle Packet successfully merged!");
+        } catch {
+          toast("❌ Invalid packet file!");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    async function saveCloudConfig() {
+      const url = document.getElementById("cloud-url-input").value.trim().replace(/\/+$/, "");
+      const room = document.getElementById("cloud-room-input").value.trim() || "ashish-swati-board";
+      if (!url.startsWith("https://")) return toast("⚠️ Valid Firebase https:// URL enter karein.");
+
+      localStorage.setItem(CLOUD_KEY, JSON.stringify({ url, room }));
+      toast("☁️ Connecting & syncing...");
+      await pullAndMergeCloud();
+      await pushCloudState();
+      startCloudPollingIfConfigured();
+    }
+
+    function disconnectCloud() {
+      localStorage.removeItem(CLOUD_KEY);
+      if (cloudSyncInterval) clearInterval(cloudSyncInterval);
+      document.getElementById("sync-status-label").textContent = "Offline / Local Ready";
+      toast("🔌 Cloud sync disconnected.");
+    }
+
+    async function pushCloudState() {
+      const cfg = getCloudConfig();
+      if (!cfg) return;
+      try {
+        await fetch(`${cfg.url}/rooms/${encodeURIComponent(cfg.room)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        document.getElementById("sync-status-label").textContent = "☁️ Live Cloud Connected";
+      } catch (err) {
+        console.warn("Cloud push error:", err);
+      }
+    }
+
+    async function pullAndMergeCloud() {
+      const cfg = getCloudConfig();
+      if (!cfg) return;
+      try {
+        const res = await fetch(`${cfg.url}/rooms/${encodeURIComponent(cfg.room)}.json`);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.updatedAt && remote.updatedAt !== state.updatedAt) {
+          mergeIncomingState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+        }
+        document.getElementById("sync-status-label").textContent = "☁️ Live Cloud Connected";
+      } catch (err) {
+        console.warn("Cloud pull error:", err);
+      }
+    }
+
+    function startCloudPollingIfConfigured() {
+      if (cloudSyncInterval) clearInterval(cloudSyncInterval);
+      const cfg = getCloudConfig();
+      if (!cfg) return;
+      document.getElementById("sync-status-label").textContent = "☁️ Live Cloud Connected";
+      pullAndMergeCloud();
+      cloudSyncInterval = setInterval(pullAndMergeCloud, 5000);
+    }
+
+    // ==================== SETTINGS & PASSCODES ====================
+    function loadSettingsInputs() {
+      document.getElementById("pin-ashish-input").value = state.passcodes.ashish;
+      document.getElementById("pin-swati-input").value = state.passcodes.swati;
+      const cfg = getCloudConfig();
+      if (cfg) {
+        document.getElementById("cloud-url-input").value = cfg.url;
+        document.getElementById("cloud-room-input").value = cfg.room;
+      }
+    }
+
+    function savePasscodes() {
+      const aPin = document.getElementById("pin-ashish-input").value.trim();
+      const sPin = document.getElementById("pin-swati-input").value.trim();
+      if (!aPin || !sPin) return toast("⚠️ Both passcodes cannot be empty!");
+      state.passcodes.ashish = aPin;
+      state.passcodes.swati = sPin;
+      saveState();
+      toast("🔐 Passcodes updated for both Ashish Roy & Swati!");
+    }
+
+    function resetAllData() {
+      if (!confirm("⚠️ Are you sure? Sabhi tests, HD photos, scores aur results delete ho jayenge!")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function updateStorageLabel() {
+      const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
+      const label = bytes > 1024 * 1024
+        ? (bytes / (1024 * 1024)).toFixed(2) + " MB"
+        : Math.round(bytes / 1024) + " KB";
+      const el = document.getElementById("storage-usage-label");
+      if (el) el.textContent = label;
+    }
+
+    // ==================== HELPERS ====================
+    function formatMMSS(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== BOOT ====================
+    loadState();
+  </script>
+</body>
+</html>
