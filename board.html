@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>BoardBattle Pro — Ashish Roy vs Swati</title>
+  <title>Board Debate — NCERT Class 12 Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #060913;
-      --bg-card: rgba(17, 24, 43, 0.78);
+      --bg-card: rgba(17, 24, 43, 0.8);
       --border: rgba(148, 163, 184, 0.14);
       --text: #f8fafc;
       --text-2: #94a3b8;
@@ -102,19 +102,19 @@
     label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: var(--r-sm);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
     textarea { resize: vertical; min-height: 74px; }
 
@@ -154,16 +154,29 @@
     .badge-ashish { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
     .badge-swati { background: rgba(236,72,153,0.16); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
 
-    /* Login */
-    #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .login-card { width: 100%; max-width: 440px; }
-    .player-tile {
-      padding: 16px 12px; border-radius: var(--r-md);
-      background: rgba(255,255,255,0.03); border: 2px solid var(--border);
-      cursor: pointer; text-align: center; transition: all 0.22s ease;
+    /* Login Screen + Shayari */
+    #login-screen {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 20px; gap: 16px;
     }
-    .player-tile.active-ashish { border-color: var(--ashish); background: rgba(59,130,246,0.14); transform: translateY(-2px); }
-    .player-tile.active-swati  { border-color: var(--swati);  background: rgba(236,72,153,0.14); transform: translateY(-2px); }
+    .shayari-box {
+      width: 100%; max-width: 440px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(99,102,241,0.14));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 14px 36px -12px rgba(245,158,11,0.2);
+    }
+    .shayari-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .login-card { width: 100%; max-width: 440px; }
+
     .avatar {
       width: 48px; height: 48px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
@@ -254,7 +267,7 @@
     .seg-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-2); font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; transition: all 0.2s; }
     .seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 6px 18px -6px rgba(99,102,241,0.65); }
 
-    /* Settings Modal */
+    /* Admin Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 14, 0.8); backdrop-filter: blur(8px); z-index: 100; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
     .modal-sheet { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; background: #0f1628; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; padding: 20px; animation: fadeSlideUp 0.26s ease; }
@@ -279,53 +292,45 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="toasts"></div>
 
-  <!-- ==================== LOGIN SCREEN ==================== -->
+  <!-- ==================== LOGIN SCREEN (NO NAMES, NO EXAMPLES, SHAYARI ON TOP) ==================== -->
   <div id="login-screen">
+    <div class="shayari-box animate-in">
+      <div style="font-size:0.7rem; font-weight:800; letter-spacing:0.08em; color:var(--gold); margin-bottom:5px;">✨ TODAY'S MOTIVATION</div>
+      <div id="shayari-display" class="shayari-text">
+        "Mehnat itni khamoshi se karo,<br/>ki tumhara Board Result shor macha de!"
+      </div>
+    </div>
+
     <div class="card login-card animate-in">
       <div class="text-center mb-3">
-        <span class="badge badge-gold mb-2">NCERT CLASS 12 • STARTS TOMORROW</span>
-        <h1 style="font-size:1.65rem; font-weight:800; letter-spacing:-0.02em;">BoardBattle Pro</h1>
-        <p style="font-size:0.84rem; color:var(--text-2); margin-top:3px;">
-          Biology (13 Ch) &amp; Chemistry (10 Ch) Evening Arena
+        <span class="badge badge-accent mb-2">NCERT CLASS 12 • EVENING ARENA</span>
+        <h1 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.02em; background:linear-gradient(90deg,#34d399,#60a5fa,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+          Board Debate
+        </h1>
+        <p style="font-size:0.83rem; color:var(--text-2); margin-top:4px;">
+          Biology (13 Ch) &amp; Chemistry (10 Ch)
         </p>
       </div>
 
-      <div class="grid-2 mb-3" style="grid-template-columns: 1fr 1fr;">
-        <div id="tile-ashish" class="player-tile active-ashish" onclick="pickPlayer('ashish')">
-          <div class="avatar av-ashish mb-1">AR</div>
-          <div style="font-weight:800; font-size:0.96rem;">Ashish Roy</div>
-          <div style="font-size:0.72rem; color:var(--text-2);">Player 1</div>
-        </div>
-        <div id="tile-swati" class="player-tile" onclick="pickPlayer('swati')">
-          <div class="avatar av-swati mb-1">SW</div>
-          <div style="font-weight:800; font-size:0.96rem;">Swati</div>
-          <div style="font-size:0.72rem; color:var(--text-2);">Player 2</div>
-        </div>
-      </div>
-
       <form onsubmit="doLogin(event)">
-        <label>Passcode for <span id="login-who" style="color:#fff;">Ashish Roy</span></label>
-        <input id="login-pin" type="password" inputmode="numeric" placeholder="Enter PIN (Default: 1111 / 2222)" required />
+        <label>Passcode</label>
+        <input id="login-pin" type="password" inputmode="numeric" placeholder="Enter your passcode" autocomplete="off" required />
         <div id="login-err" class="hidden mt-1" style="color:var(--danger); font-size:0.8rem; font-weight:700;"></div>
-        <button type="submit" class="btn btn-primary w-full mt-3" style="padding:13px;">Unlock &amp; Enter Arena →</button>
+        <button type="submit" class="btn btn-primary w-full mt-3" style="padding:13px;">Enter Arena →</button>
       </form>
-
-      <div class="mt-3 text-center" style="font-size:0.76rem; color:#34d399; background:var(--bio-soft); padding:8px; border-radius:10px;">
-        ☁️ Direct Live Database Connected
-      </div>
     </div>
   </div>
 
   <!-- ==================== APP SHELL ==================== -->
   <div id="app-shell" class="hidden">
 
-    <!-- Ultra-Clean Slim Header -->
+    <!-- Slim Header (Admin-only Settings Gear!) -->
     <header class="slim-header">
       <div class="slim-header-inner">
         <div class="flex items-center gap-2">
           <div id="hdr-av" class="avatar av-ashish" style="width:34px; height:34px; font-size:0.82rem;">AR</div>
           <div>
-            <div style="font-weight:800; font-size:0.95rem; line-height:1.15;">Welcome, <span id="hdr-name">Ashish Roy</span></div>
+            <div style="font-weight:800; font-size:0.95rem; line-height:1.15;">Welcome, <span id="hdr-name">User</span></div>
             <div class="flex items-center gap-1" style="font-size:0.7rem; color:var(--text-2);">
               <span id="hdr-dot" class="sync-dot online"></span>
               <span id="hdr-sync-txt">Live Auto-Sync</span>
@@ -333,7 +338,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button class="icon-btn" title="PINs & Account" onclick="openSettingsModal()">⚙️</button>
+          <button id="btn-admin-settings" class="icon-btn hidden" title="Passcodes & Controls" onclick="openSettingsModal()">⚙️</button>
           <button class="icon-btn" title="Lock" onclick="doLogout()">🔒</button>
         </div>
       </div>
@@ -374,11 +379,11 @@
           </div>
         </div>
 
-        <!-- Tomorrow's Launch Card -->
+        <!-- Daily Battle Schedule -->
         <div class="card mb-3" style="border-color: rgba(245,158,11,0.35);">
           <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:8px;">
             <div>
-              <span class="badge badge-gold" id="schedule-badge">📅 STARTS TOMORROW • 21 DEC (DAY 1)</span>
+              <span class="badge badge-gold" id="schedule-badge">📅 DAY 1 • 21 DEC</span>
               <h2 style="font-size:1.08rem; font-weight:800; margin-top:6px;">Evening Debate Battle Plan</h2>
             </div>
             <span class="mono" style="font-size:0.78rem; color:var(--text-2);" id="launch-countdown">Day 1 Ready</span>
@@ -435,7 +440,7 @@
       <!-- ===== TAB 2: SET QUESTIONS ===== -->
       <section id="view-create" class="tab-view hidden animate-in">
         <div class="card mb-3">
-          <h2 style="font-size:1.12rem; font-weight:800;">✍️ Set Questions for <span id="create-opp" style="color:var(--gold);">Swati</span></h2>
+          <h2 style="font-size:1.12rem; font-weight:800;">✍️ Set Questions for <span id="create-opp" style="color:var(--gold);">Opponent</span></h2>
           <p style="font-size:0.8rem; color:var(--text-2); margin-bottom:14px;">
             Questions banayein, timer set karein, aur submit karein — opponent ke phone par test with timer pahunch jayega!
           </p>
@@ -471,7 +476,7 @@
               </div>
               <div>
                 <label>Hint / Tag (Optional)</label>
-                <input id="q-tag" type="text" placeholder="e.g. Diagram" />
+                <input id="q-tag" type="text" placeholder="Optional" />
               </div>
             </div>
             <button class="btn btn-ghost w-full mt-2" onclick="addQ()">➕ Add Question</button>
@@ -624,11 +629,11 @@
     </div>
   </div>
 
-  <!-- ==================== CLEAN SETTINGS MODAL ==================== -->
+  <!-- ==================== ADMIN-ONLY SETTINGS MODAL ==================== -->
   <div id="settings-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettingsModal()">
     <div class="modal-sheet">
       <div class="flex justify-between items-center mb-3">
-        <h3 style="font-size:1.1rem; font-weight:800;">⚙️ Account &amp; Passcodes</h3>
+        <h3 style="font-size:1.1rem; font-weight:800;">⚙️ Admin Controls &amp; Passcodes</h3>
         <button class="icon-btn" onclick="closeSettingsModal()">✕</button>
       </div>
 
@@ -650,7 +655,7 @@
       </div>
 
       <div class="flex justify-between items-center mt-2">
-        <button class="btn btn-ghost btn-sm" onclick="switchAccount()">🔁 Switch User</button>
+        <button class="btn btn-ghost btn-sm" onclick="doLogout(); closeSettingsModal();">🔒 Lock Screen</button>
         <button class="btn btn-danger btn-sm" onclick="wipeData()">🗑️ Reset Arena</button>
       </div>
     </div>
@@ -674,7 +679,15 @@
     // ==================== DIRECT PERMANENT DATABASE ====================
     const FIREBASE_URL   = "https://boardbattle-8e4c4-default-rtdb.firebaseio.com";
     const ROOM_ID        = "ashish-swati-board-2026";
-    const START_DATE_STR = "2026-12-21"; // Kal se Day 1 Start!
+    const START_DATE_STR = "2026-12-21";
+
+    const SHAYARIS = [
+      "\"Mehnat itni khamoshi se karo,<br/>ki tumhara Board Result shor macha de!\"",
+      "\"Manzil unhi ko milti hai, jinke sapno me jaan hoti hai;<br/>Pankho se kuch nahi hota, hauslo se udaan hoti hai!\"",
+      "\"Har roz ek chapter jeet kar dikhana hai,<br/>Board Exam me sabko peeche chhod aana hai!\"",
+      "\"Neend aur chain ko thoda tyaagna padega,<br/>Top karne ke liye raaton ko jaagna padega!\"",
+      "\"Waqt sabka aata hai, bas mehnat jaari rakho;<br/>Kitaabon se dosti aur lakshya par nazar bhaari rakho!\""
+    ];
 
     const NCERT = {
       Biology: [
@@ -711,7 +724,7 @@
       swati:  { id: "swati",  name: "Swati",      init: "SW", av: "av-swati" }
     };
 
-    const STORE_KEY = "bb_pro_final_v1";
+    const STORE_KEY = "bb_pro_final_v2";
 
     let state = {
       passcodes: { ashish: "1111", swati: "2222" },
@@ -723,7 +736,6 @@
     };
 
     let me = null;
-    let loginChoice = "ashish";
     let draftQs = [];
     let liveTestId = null;
     let upPhotos = [];
@@ -733,8 +745,14 @@
     let penBeeped = {};
     let lbScale = 1, lbRot = 0;
 
-    // ==================== BOOT ====================
+    // ==================== BOOT & SHAYARI ====================
+    function showRandomShayari() {
+      const idx = Math.floor(Math.random() * SHAYARIS.length);
+      document.getElementById("shayari-display").innerHTML = SHAYARIS[idx];
+    }
+
     function boot() {
+      showRandomShayari();
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) {
@@ -746,7 +764,6 @@
           };
         }
       } catch {}
-      // Pull latest passcodes & data silently on boot so new phones get updated PINs immediately
       pullCloud();
     }
 
@@ -757,31 +774,32 @@
       if (pushCloud) pushCloudSafe();
     }
 
-    // ==================== LOGIN ====================
-    function pickPlayer(id) {
-      loginChoice = id;
-      document.getElementById("tile-ashish").className = "player-tile" + (id === "ashish" ? " active-ashish" : "");
-      document.getElementById("tile-swati").className  = "player-tile" + (id === "swati" ? " active-swati" : "");
-      document.getElementById("login-who").textContent = PLAYERS[id].name;
-      document.getElementById("login-err").classList.add("hidden");
-      document.getElementById("login-pin").value = "";
-      document.getElementById("login-pin").focus();
-    }
-
+    // ==================== DIRECT PASSCODE-ONLY LOGIN ====================
     async function doLogin(e) {
       e.preventDefault();
-      // Check latest PINs from cloud if user enters something new on a fresh phone
       const pin = document.getElementById("login-pin").value.trim();
-      if (pin !== state.passcodes[loginChoice]) {
+      const errEl = document.getElementById("login-err");
+      errEl.classList.add("hidden");
+
+      const findMatch = () => {
+        if (pin && pin === state.passcodes.ashish) return "ashish";
+        if (pin && pin === state.passcodes.swati)  return "swati";
+        return null;
+      };
+
+      let matched = findMatch();
+      if (!matched) {
         await pullCloud();
+        matched = findMatch();
       }
-      if (pin !== state.passcodes[loginChoice]) {
-        const el = document.getElementById("login-err");
-        el.textContent = "❌ Wrong Passcode!";
-        el.classList.remove("hidden");
+
+      if (!matched) {
+        errEl.textContent = "❌ Invalid Passcode!";
+        errEl.classList.remove("hidden");
         return;
       }
-      me = loginChoice;
+
+      me = matched;
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
 
@@ -791,6 +809,9 @@
       av.textContent = p.init;
       av.className = `avatar ${p.av}`;
       av.style.cssText = "width:34px; height:34px; font-size:0.82rem;";
+
+      // Only Ashish Roy (admin) sees ⚙️ Settings / Password Change!
+      document.getElementById("btn-admin-settings").classList.toggle("hidden", me !== "ashish");
 
       document.getElementById("create-opp").textContent = PLAYERS[opp()].name;
       fillChapters();
@@ -807,13 +828,8 @@
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
       document.getElementById("login-pin").value = "";
-    }
-
-    function switchAccount() {
-      const nxt = opp();
-      closeSettingsModal();
-      doLogout();
-      pickPlayer(nxt);
+      document.getElementById("login-err").classList.add("hidden");
+      showRandomShayari();
     }
 
     function opp(id = me) { return id === "ashish" ? "swati" : "ashish"; }
@@ -1498,8 +1514,9 @@
       if (msg) msg.textContent = on ? "Auto-Syncing every 4 seconds" : "Waiting for network...";
     }
 
-    // ==================== SETTINGS MODAL ====================
+    // ==================== ADMIN-ONLY SETTINGS MODAL ====================
     function openSettingsModal() {
+      if (me !== "ashish") return;
       document.getElementById("cfg-pin-a").value = state.passcodes.ashish;
       document.getElementById("cfg-pin-s").value = state.passcodes.swati;
       document.getElementById("settings-modal").classList.remove("hidden");
@@ -1507,9 +1524,11 @@
     function closeSettingsModal() { document.getElementById("settings-modal").classList.add("hidden"); }
 
     function updatePins() {
+      if (me !== "ashish") return;
       const a = document.getElementById("cfg-pin-a").value.trim();
       const s = document.getElementById("cfg-pin-s").value.trim();
-      if (!a || !s) return toast("⚠️ PIN empty nahi ho sakta!");
+      if (!a || !s) return toast("⚠️ Dono passcodes bharna zaroori hai!");
+      if (a === s)   return toast("⚠️ Dono passcodes alag-alag hone chahiye!");
       state.passcodes.ashish = a;
       state.passcodes.swati = s;
       saveState();
@@ -1517,6 +1536,7 @@
     }
 
     async function wipeData() {
+      if (me !== "ashish") return;
       if (!confirm("Delete ALL tests, HD photos & results for both?")) return;
       state.tests = [];
       state.submissions = [];
