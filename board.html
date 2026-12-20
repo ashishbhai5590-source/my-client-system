@@ -46,7 +46,6 @@
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
 
-    /* Ambient Animated Orbs */
     .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
     .orb {
       position: absolute; border-radius: 50%; filter: blur(82px); opacity: 0.28;
@@ -66,7 +65,6 @@
     }
     .animate-in { animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Helpers */
     .flex { display: flex; }
     .flex-col { display: flex; flex-direction: column; }
     .items-center { align-items: center; }
@@ -116,7 +114,7 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
-    textarea { resize: vertical; min-height: 74px; }
+    textarea { resize: vertical; min-height: 70px; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -163,18 +161,10 @@
       width: 100%; max-width: 440px;
       background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(99,102,241,0.14));
       border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: var(--r-lg);
-      padding: 16px 18px;
-      text-align: center;
+      border-radius: var(--r-lg); padding: 16px 18px; text-align: center;
       box-shadow: 0 14px 36px -12px rgba(245,158,11,0.2);
     }
-    .shayari-text {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.6;
-      font-style: italic;
-    }
+    .shayari-text { font-size: 0.94rem; font-weight: 700; color: #fde68a; line-height: 1.6; font-style: italic; }
     .login-card { width: 100%; max-width: 440px; }
 
     .avatar {
@@ -185,13 +175,11 @@
     .av-ashish { background: linear-gradient(135deg, #2563eb, #38bdf8); }
     .av-swati  { background: linear-gradient(135deg, #db2777, #f472b6); }
 
-    /* Slim Top Header */
+    /* Slim Header */
     .slim-header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(6, 9, 19, 0.8);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      background: rgba(6, 9, 19, 0.8); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border); padding: 10px 16px;
     }
     .slim-header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--gold); }
@@ -263,11 +251,16 @@
     .photo-del { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; background: rgba(244,63,94,0.92); color: #fff; border: none; font-weight: 800; cursor: pointer; }
     .photo-tag { position: absolute; bottom: 5px; left: 5px; background: rgba(0,0,0,0.75); color: #34d399; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
 
+    .qpaper-big-img {
+      width: 100%; max-height: 440px; object-fit: contain;
+      border-radius: 12px; background: #04070f; border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
     .seg-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.04); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 14px; }
     .seg-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-2); font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; transition: all 0.2s; }
     .seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 6px 18px -6px rgba(99,102,241,0.65); }
 
-    /* Admin Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 14, 0.8); backdrop-filter: blur(8px); z-index: 100; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
     .modal-sheet { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; background: #0f1628; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; padding: 20px; animation: fadeSlideUp 0.26s ease; }
@@ -292,19 +285,17 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="toasts"></div>
 
-  <!-- ==================== LOGIN SCREEN (NO NAMES, NO EXAMPLES, SHAYARI ON TOP) ==================== -->
+  <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="login-screen">
     <div class="shayari-box animate-in">
       <div style="font-size:0.7rem; font-weight:800; letter-spacing:0.08em; color:var(--gold); margin-bottom:5px;">✨ TODAY'S MOTIVATION</div>
-      <div id="shayari-display" class="shayari-text">
-        "Mehnat itni khamoshi se karo,<br/>ki tumhara Board Result shor macha de!"
-      </div>
+      <div id="shayari-display" class="shayari-text"></div>
     </div>
 
     <div class="card login-card animate-in">
       <div class="text-center mb-3">
         <span class="badge badge-accent mb-2">NCERT CLASS 12 • EVENING ARENA</span>
-        <h1 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.02em; background:linear-gradient(90deg,#34d399,#60a5fa,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+        <h1 style="font-size:1.85rem; font-weight:800; letter-spacing:-0.02em; background:linear-gradient(90deg,#34d399,#60a5fa,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
           Board Debate
         </h1>
         <p style="font-size:0.83rem; color:var(--text-2); margin-top:4px;">
@@ -324,7 +315,6 @@
   <!-- ==================== APP SHELL ==================== -->
   <div id="app-shell" class="hidden">
 
-    <!-- Slim Header (Admin-only Settings Gear!) -->
     <header class="slim-header">
       <div class="slim-header-inner">
         <div class="flex items-center gap-2">
@@ -379,7 +369,6 @@
           </div>
         </div>
 
-        <!-- Daily Battle Schedule -->
         <div class="card mb-3" style="border-color: rgba(245,158,11,0.35);">
           <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:8px;">
             <div>
@@ -396,7 +385,7 @@
                 <span style="font-size:0.72rem; color:var(--text-2);" id="r1-state">Ch 1</span>
               </div>
               <div style="font-weight:700; font-size:0.88rem;" id="r1-chap">Sexual Reproduction in Flowering Plants</div>
-              <button class="btn btn-bio btn-sm mt-2 w-full" onclick="goCreate('Biology')">✍️ Set Biology Questions</button>
+              <button class="btn btn-bio btn-sm mt-2 w-full" onclick="goCreate('Biology')">📸 Send Biology Paper</button>
             </div>
 
             <div class="q-box" style="margin:0; border-left:3px solid var(--chem);">
@@ -405,7 +394,7 @@
                 <span style="font-size:0.72rem; color:var(--text-2);" id="r2-state">Ch 1</span>
               </div>
               <div style="font-weight:700; font-size:0.88rem;" id="r2-chap">Solutions</div>
-              <button class="btn btn-chem btn-sm mt-2 w-full" onclick="goCreate('Chemistry')">✍️ Set Chemistry Questions</button>
+              <button class="btn btn-chem btn-sm mt-2 w-full" onclick="goCreate('Chemistry')">📸 Send Chemistry Paper</button>
             </div>
           </div>
         </div>
@@ -437,12 +426,12 @@
         </div>
       </section>
 
-      <!-- ===== TAB 2: SET QUESTIONS ===== -->
+      <!-- ===== TAB 2: SET QUESTIONS (PHOTO + OPTIONAL TYPING) ===== -->
       <section id="view-create" class="tab-view hidden animate-in">
         <div class="card mb-3">
-          <h2 style="font-size:1.12rem; font-weight:800;">✍️ Set Questions for <span id="create-opp" style="color:var(--gold);">Opponent</span></h2>
+          <h2 style="font-size:1.12rem; font-weight:800;">📸 Send Test Paper to <span id="create-opp" style="color:var(--gold);">Opponent</span></h2>
           <p style="font-size:0.8rem; color:var(--text-2); margin-bottom:14px;">
-            Questions banayein, timer set karein, aur submit karein — opponent ke phone par test with timer pahunch jayega!
+            Copy par likhe questions ki seedha <b>Photo</b> daalein aur <b>Timer</b> set karein — type karne ki zaroorat nahi!
           </p>
 
           <div class="grid-3 mb-2">
@@ -463,29 +452,55 @@
             </div>
           </div>
 
-          <div class="q-box mt-2">
+          <!-- PRIMARY: Question Paper Photo Upload (Zero Typing!) -->
+          <div class="q-box mt-2" style="border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.05);">
             <div class="flex justify-between items-center mb-2">
-              <span style="font-weight:700; font-size:0.86rem;">Add Question</span>
-              <span class="badge badge-accent mono" id="draft-meta">0 Qs • 0 Marks</span>
+              <span style="font-weight:800; font-size:0.9rem; color:#34d399;">📸 Question Paper Photo (No Typing)</span>
+              <span class="badge badge-bio mono" id="qphoto-cnt-badge">0 Photos</span>
             </div>
-            <textarea id="q-txt" placeholder="Question likhein (Hindi / English)..."></textarea>
-            <div class="grid-2 mt-2" style="grid-template-columns: 1fr 1fr;">
+
+            <label class="btn btn-bio w-full mb-2" style="cursor:pointer;">
+              📷 Copy Question Paper ki HD Photo Chunein
+              <input type="file" accept="image/*" multiple class="hidden" onchange="pickQuestionPhotos(event)" />
+            </label>
+
+            <div id="draft-qphoto-grid" class="photo-grid mb-2"></div>
+
+            <div class="grid-2" style="grid-template-columns:1fr 1fr;">
               <div>
-                <label>Marks</label>
-                <input id="q-marks" type="number" min="1" max="20" value="3" />
+                <label>Paper Total Marks</label>
+                <input id="c-photo-marks" type="number" min="1" max="100" value="20" oninput="updateDraftSummary()" />
               </div>
               <div>
-                <label>Hint / Tag (Optional)</label>
-                <input id="q-tag" type="text" placeholder="Optional" />
+                <label>Total Qs / Note (Optional)</label>
+                <input id="c-paper-note" type="text" placeholder="e.g. 5 Questions" />
               </div>
             </div>
-            <button class="btn btn-ghost w-full mt-2" onclick="addQ()">➕ Add Question</button>
           </div>
 
-          <div id="draft-list" class="mt-2"></div>
+          <!-- OPTIONAL: Typed Questions -->
+          <details class="q-box mt-2">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:var(--text-2);">
+              ✍️ Agar koi question type karna ho toh yahan tap karein (Optional)
+            </summary>
+            <div class="mt-2">
+              <textarea id="q-txt" placeholder="Question likhein..."></textarea>
+              <div class="grid-2 mt-2" style="grid-template-columns: 1fr 1fr;">
+                <div><label>Marks</label><input id="q-marks" type="number" min="1" max="20" value="3" /></div>
+                <div><label>Hint (Optional)</label><input id="q-tag" type="text" placeholder="Optional" /></div>
+              </div>
+              <button class="btn btn-ghost w-full mt-2 btn-sm" onclick="addQ()">➕ Add Typed Question</button>
+              <div id="draft-list" class="mt-2"></div>
+            </div>
+          </details>
 
-          <button id="btn-send-paper" class="btn btn-primary w-full mt-2" onclick="sendTest()" disabled>
-            🚀 Submit Test with Timer
+          <div class="flex justify-between items-center mt-2 mb-2" style="font-size:0.8rem; color:var(--text-2);">
+            <span>Paper Summary:</span>
+            <span class="badge badge-accent mono" id="draft-meta">Empty Paper</span>
+          </div>
+
+          <button id="btn-send-paper" class="btn btn-primary w-full" onclick="sendTest()" disabled>
+            🚀 Submit Question Paper with Timer
           </button>
         </div>
 
@@ -501,7 +516,7 @@
           <div class="card">
             <h2 style="font-size:1.12rem; font-weight:800; margin-bottom:4px;">⏱️ Incoming Tests</h2>
             <p style="font-size:0.8rem; color:var(--text-2); margin-bottom:14px;">
-              Time up hote hi <b>questions turant gayab</b> ho jayenge! Fir 5 min me HD photo upload karni hogi (warna <b>-5 penalty</b> + 5 extra min).
+              Time up hote hi <b>questions (aur photos) turant gayab</b> ho jayenge! Fir 5 min me answer copy ki HD photo upload karni hogi (warna <b>-5 penalty</b> + 5 extra min).
             </p>
             <div id="incoming-list" class="grid-2"></div>
           </div>
@@ -535,7 +550,7 @@
                 <h3 id="arena-ch-title" style="font-weight:800; font-size:1.05rem;">Chapter</h3>
                 <div id="arena-paper-meta" style="font-size:0.78rem; color:var(--text-2);"></div>
               </div>
-              <button class="btn btn-gold btn-sm" onclick="finishWritingNow()">✅ Done Writing → Upload HD</button>
+              <button class="btn btn-gold btn-sm" onclick="finishWritingNow()">✅ Done Writing → Upload Answer</button>
             </div>
             <div id="arena-q-list"></div>
           </div>
@@ -548,11 +563,11 @@
 
             <div class="text-center mb-3">
               <span class="badge badge-danger mb-1">🔒 QUESTIONS HIDDEN</span>
-              <h3 style="font-weight:800; font-size:1.12rem;">📸 Upload HD Copy Photos</h3>
+              <h3 style="font-weight:800; font-size:1.12rem;">📸 Upload HD Answer Copy Photos</h3>
             </div>
 
             <label class="btn btn-primary w-full mb-3" style="cursor:pointer;">
-              📷 Camera / Gallery se HD Photos Chunein
+              📷 Camera / Gallery se Answer Copy Photos Chunein
               <input type="file" accept="image/*" multiple class="hidden" onchange="pickHDPhotos(event)" />
             </label>
 
@@ -608,7 +623,7 @@
           <span>Home</span>
         </button>
         <button class="nav-btn" data-v="create" onclick="goTab('create')">
-          <svg fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.1 2.1 0 112.97 2.97L7.5 18.79l-4 1 1-4L16.862 3.487z"/></svg>
+          <svg fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1-2h8l1 2h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm9 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
           <span>Set Qs</span>
         </button>
         <button class="nav-btn" data-v="test" onclick="goTab('test')">
@@ -664,7 +679,7 @@
   <!-- ==================== HD LIGHTBOX ==================== -->
   <div id="lightbox" class="hidden">
     <div class="flex justify-between items-center w-full mb-2" style="max-width:960px;">
-      <span class="badge badge-bio">HD COPY VIEWER</span>
+      <span class="badge badge-bio">HD PHOTO VIEWER</span>
       <div class="flex gap-1">
         <button class="btn btn-ghost btn-sm" onclick="lbZoom(0.3)">🔍+</button>
         <button class="btn btn-ghost btn-sm" onclick="lbZoom(-0.3)">🔍-</button>
@@ -672,7 +687,7 @@
         <button class="btn btn-danger btn-sm" onclick="closeLb()">✕</button>
       </div>
     </div>
-    <div class="lb-stage"><img id="lb-img" src="" alt="HD Copy" /></div>
+    <div class="lb-stage"><img id="lb-img" src="" alt="HD Photo" /></div>
   </div>
 
   <script>
@@ -724,7 +739,7 @@
       swati:  { id: "swati",  name: "Swati",      init: "SW", av: "av-swati" }
     };
 
-    const STORE_KEY = "bb_pro_final_v2";
+    const STORE_KEY = "bb_pro_final_v3";
 
     let state = {
       passcodes: { ashish: "1111", swati: "2222" },
@@ -737,13 +752,14 @@
 
     let me = null;
     let draftQs = [];
+    let draftQPhotos = [];
     let liveTestId = null;
     let upPhotos = [];
     let tickHandle = null;
     let pollHandle = null;
     let checkSeg = "check";
     let penBeeped = {};
-    let lbScale = 1, lbRot = 0;
+    let lbScale = 1, lbRot = 0, lbIsQuestion = false;
 
     // ==================== BOOT & SHAYARI ====================
     function showRandomShayari() {
@@ -774,7 +790,7 @@
       if (pushCloud) pushCloudSafe();
     }
 
-    // ==================== DIRECT PASSCODE-ONLY LOGIN ====================
+    // ==================== PASSCODE-ONLY LOGIN ====================
     async function doLogin(e) {
       e.preventDefault();
       const pin = document.getElementById("login-pin").value.trim();
@@ -782,8 +798,10 @@
       errEl.classList.add("hidden");
 
       const findMatch = () => {
-        if (pin && pin === state.passcodes.ashish) return "ashish";
-        if (pin && pin === state.passcodes.swati)  return "swati";
+        const aPin = String(state.passcodes.ashish ?? "").trim();
+        const sPin = String(state.passcodes.swati ?? "").trim();
+        if (pin && pin === aPin) return "ashish";
+        if (pin && pin === sPin) return "swati";
         return null;
       };
 
@@ -810,9 +828,7 @@
       av.className = `avatar ${p.av}`;
       av.style.cssText = "width:34px; height:34px; font-size:0.82rem;";
 
-      // Only Ashish Roy (admin) sees ⚙️ Settings / Password Change!
       document.getElementById("btn-admin-settings").classList.toggle("hidden", me !== "ashish");
-
       document.getElementById("create-opp").textContent = PLAYERS[opp()].name;
       fillChapters();
       renderAll();
@@ -859,11 +875,24 @@
       goTab("check");
     }
 
-    // ==================== CREATE TEST ====================
+    // ==================== CREATE TEST (PHOTO + OPTIONAL TYPING) ====================
     function fillChapters() {
       const subj = document.getElementById("c-subj").value;
       document.getElementById("c-chap").innerHTML = NCERT[subj].map((c, i) => `<option value="${i}">Ch ${i + 1}: ${c}</option>`).join("");
     }
+
+    async function pickQuestionPhotos(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      toast("✨ Processing Question Paper HD photos...");
+      for (const f of files) {
+        try { draftQPhotos.push(await toHD(f, 1600, 0.85)); } catch {}
+      }
+      e.target.value = "";
+      renderDrafts();
+    }
+
+    function delQPhoto(i) { draftQPhotos.splice(i, 1); renderDrafts(); }
 
     function addQ() {
       const text = document.getElementById("q-txt").value.trim();
@@ -878,12 +907,36 @@
 
     function delQ(i) { draftQs.splice(i, 1); renderDrafts(); }
 
+    function calcDraftTotalMarks() {
+      if (draftQPhotos.length > 0) {
+        const photoMarks = Math.max(1, parseInt(document.getElementById("c-photo-marks")?.value, 10) || 20);
+        const typedMarks = draftQs.reduce((s, q) => s + q.marks, 0);
+        return photoMarks + typedMarks;
+      }
+      return draftQs.reduce((s, q) => s + q.marks, 0);
+    }
+
+    function updateDraftSummary() {
+      const hasAny = draftQPhotos.length > 0 || draftQs.length > 0;
+      const totMarks = calcDraftTotalMarks();
+      const parts = [];
+      if (draftQPhotos.length) parts.push(`${draftQPhotos.length} Photo${draftQPhotos.length>1?'s':''}`);
+      if (draftQs.length) parts.push(`${draftQs.length} Typed Qs`);
+      document.getElementById("draft-meta").textContent = hasAny ? `${parts.join(" + ")} • ${totMarks} Marks` : "Empty Paper";
+      document.getElementById("qphoto-cnt-badge").textContent = `${draftQPhotos.length} Photo${draftQPhotos.length!==1?'s':''}`;
+      document.getElementById("btn-send-paper").disabled = !hasAny;
+    }
+
     function renderDrafts() {
-      const total = draftQs.reduce((s, q) => s + q.marks, 0);
-      document.getElementById("draft-meta").textContent = `${draftQs.length} Qs • ${total} Marks`;
-      document.getElementById("btn-send-paper").disabled = draftQs.length === 0;
+      document.getElementById("draft-qphoto-grid").innerHTML = draftQPhotos.map((src, i) => `
+        <div class="photo-thumb" onclick="openLb('${src}', false)">
+          <img src="${src}" />
+          <span class="photo-tag">Q-Photo ${i+1}</span>
+          <button class="photo-del" onclick="event.stopPropagation(); delQPhoto(${i})">✕</button>
+        </div>
+      `).join("");
+
       const box = document.getElementById("draft-list");
-      if (!draftQs.length) { box.innerHTML = ""; return; }
       box.innerHTML = draftQs.map((q, i) => `
         <div class="q-box flex justify-between items-center gap-2">
           <div>
@@ -893,25 +946,40 @@
           <button class="btn btn-danger btn-sm" onclick="delQ(${i})">✕</button>
         </div>
       `).join("");
+
+      updateDraftSummary();
     }
 
     function sendTest() {
-      if (!draftQs.length) return;
+      if (draftQPhotos.length === 0 && draftQs.length === 0) return;
       const subject = document.getElementById("c-subj").value;
       const chapterIndex = parseInt(document.getElementById("c-chap").value, 10);
-      const durationMin = Math.max(1, parseInt(document.getElementById("c-mins").value, 10) || 15);
+      const durationMin = Math.max(1, parseInt(document.getElementById("c-mins").value, 10) || 20);
+      const totalMarks = calcDraftTotalMarks();
+      const paperNote = document.getElementById("c-paper-note").value.trim();
+
       state.tests.unshift({
         id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         subject, chapterIndex, chapterName: NCERT[subject][chapterIndex],
         createdBy: me, assignedTo: opp(), durationMin,
-        questions: [...draftQs], createdAt: Date.now(), status: "pending",
+        questionPhotos: [...draftQPhotos],
+        questions: [...draftQs],
+        totalMarks,
+        paperNote,
+        createdAt: Date.now(), status: "pending",
         startedAt: null, writingEndedAt: null, uploadPhase1End: null, uploadPhase2End: null
       });
       draftQs = [];
+      draftQPhotos = [];
+      document.getElementById("c-paper-note").value = "";
       saveState();
       renderDrafts();
       renderAll();
-      toast(`🚀 Test sent to ${PLAYERS[opp()].name} (${durationMin} mins)!`);
+      toast(`🚀 Question Paper sent to ${PLAYERS[opp()].name} (${durationMin} mins)!`);
+    }
+
+    function getTestTotalMarks(t) {
+      return t.totalMarks || (t.questions || []).reduce((s, q) => s + q.marks, 0) || 20;
     }
 
     function renderSent() {
@@ -924,16 +992,22 @@
         submitted: `<span class="badge badge-accent">Check Copy!</span>`,
         checked: `<span class="badge badge-bio">Checked ✓</span>`
       };
-      box.innerHTML = list.map(t => `
-        <div class="q-box">
-          <div class="flex justify-between items-center mb-1">
-            <span class="badge ${t.subject==='Biology'?'badge-bio':'badge-chem'}">${t.subject} Ch ${t.chapterIndex+1}</span>
-            ${tagMap[t.status] || ""}
+      box.innerHTML = list.map(t => {
+        const qCountTxt = [
+          t.questionPhotos?.length ? `${t.questionPhotos.length} Q-Photo` : "",
+          t.questions?.length ? `${t.questions.length} Typed Qs` : ""
+        ].filter(Boolean).join(" • ");
+        return `
+          <div class="q-box">
+            <div class="flex justify-between items-center mb-1">
+              <span class="badge ${t.subject==='Biology'?'badge-bio':'badge-chem'}">${t.subject} Ch ${t.chapterIndex+1}</span>
+              ${tagMap[t.status] || ""}
+            </div>
+            <div style="font-weight:700; font-size:0.9rem;">${esc(t.chapterName)}</div>
+            <div style="font-size:0.75rem; color:var(--text-2);">${qCountTxt} • ${getTestTotalMarks(t)} Marks • ⏱️ ${t.durationMin}m</div>
           </div>
-          <div style="font-weight:700; font-size:0.9rem;">${esc(t.chapterName)}</div>
-          <div style="font-size:0.75rem; color:var(--text-2);">${t.questions.length} Qs • ⏱️ ${t.durationMin}m</div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     // ==================== ATTEMPT TEST & ANIMATED TIMER ====================
@@ -949,7 +1023,11 @@
         return;
       }
       box.innerHTML = inc.map(t => {
-        const tot = t.questions.reduce((s, q) => s + q.marks, 0);
+        const tot = getTestTotalMarks(t);
+        const qInfo = [
+          t.questionPhotos?.length ? `📸 ${t.questionPhotos.length} Q-Photo` : "",
+          t.questions?.length ? `${t.questions.length} Qs` : ""
+        ].filter(Boolean).join(" • ");
         return `
           <div class="q-box" style="margin:0;">
             <div class="flex justify-between items-center mb-1">
@@ -957,7 +1035,7 @@
               <span class="badge badge-gold mono">⏱️ ${t.durationMin}m</span>
             </div>
             <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">${esc(t.chapterName)}</div>
-            <div style="font-size:0.78rem; color:var(--text-2); margin-bottom:10px;">By ${PLAYERS[t.createdBy].name} • ${t.questions.length} Qs • ${tot} Marks</div>
+            <div style="font-size:0.78rem; color:var(--text-2); margin-bottom:10px;">By ${PLAYERS[t.createdBy].name} • ${qInfo} • ${tot} Marks</div>
             <button class="btn ${t.status==='active'?'btn-danger':'btn-primary'} w-full btn-sm" onclick="startTest('${t.id}')">
               ${t.status==='active' ? '🔥 Resume Test' : '▶️ Start Test'}
             </button>
@@ -975,7 +1053,7 @@
       const t = state.tests.find(x => x.id === id);
       if (!t) return;
       if (t.status === "pending") {
-        if (!confirm(`⏱️ Start ${t.subject} Ch ${t.chapterIndex+1} (${t.durationMin} Mins)?\n\nTime khatam hote hi questions TURANT gayab ho jayenge!`)) return;
+        if (!confirm(`⏱️ Start ${t.subject} Ch ${t.chapterIndex+1} (${t.durationMin} Mins)?\n\nTime khatam hote hi Question Paper TURANT gayab ho jayega!`)) return;
         const now = Date.now();
         t.status = "active";
         t.startedAt = now;
@@ -998,19 +1076,34 @@
       sb.textContent = `${t.subject.toUpperCase()} • CH ${t.chapterIndex + 1}`;
       sb.className = `badge ${t.subject==='Biology'?'badge-bio':'badge-chem'}`;
       document.getElementById("arena-ch-title").textContent = t.chapterName;
-      const tot = t.questions.reduce((s, q) => s + q.marks, 0);
-      document.getElementById("arena-paper-meta").textContent = `${t.questions.length} Qs • ${tot} Marks • Set by ${PLAYERS[t.createdBy].name}`;
+      const tot = getTestTotalMarks(t);
+      document.getElementById("arena-paper-meta").textContent =
+        `${tot} Total Marks • Set by ${PLAYERS[t.createdBy].name}` + (t.paperNote ? ` • ${t.paperNote}` : "");
 
-      document.getElementById("arena-q-list").innerHTML = t.questions.map((q, i) => `
-        <div class="q-box">
-          <div class="flex justify-between items-center mb-1">
-            <span class="mono" style="color:var(--gold); font-weight:800;">Q${i+1}</span>
-            <span class="badge badge-accent mono">${q.marks} Marks</span>
+      let html = "";
+      if (t.questionPhotos?.length) {
+        html += `<div style="font-size:0.78rem; color:#34d399; font-weight:700; margin-bottom:8px;">
+          📸 QUESTION PAPER (Photo par tap karke Zoom &amp; Rotate karein)
+        </div>`;
+        html += t.questionPhotos.map((src, i) => `
+          <div class="mb-2">
+            <img src="${src}" class="qpaper-big-img" onclick="openLb('${src}', true)" alt="Question Paper ${i+1}" />
           </div>
-          <div style="font-size:0.95rem;">${esc(q.text)}</div>
-          ${q.tag ? `<div style="font-size:0.74rem; color:var(--text-3); margin-top:4px;">Hint: ${esc(q.tag)}</div>` : ""}
-        </div>
-      `).join("");
+        `).join("");
+      }
+      if (t.questions?.length) {
+        html += t.questions.map((q, i) => `
+          <div class="q-box">
+            <div class="flex justify-between items-center mb-1">
+              <span class="mono" style="color:var(--gold); font-weight:800;">Q${i+1}</span>
+              <span class="badge badge-accent mono">${q.marks} Marks</span>
+            </div>
+            <div style="font-size:0.95rem;">${esc(q.text)}</div>
+            ${q.tag ? `<div style="font-size:0.74rem; color:var(--text-3); margin-top:4px;">Hint: ${esc(q.tag)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+      document.getElementById("arena-q-list").innerHTML = html;
 
       renderUpPreview();
       stopTick();
@@ -1065,9 +1158,10 @@
         if (!qP.classList.contains("hidden")) {
           qP.classList.add("hidden");
           document.getElementById("arena-q-list").innerHTML = "";
+          if (lbIsQuestion) closeLb(); // Force-close zoomed question photo immediately!
           uP.classList.remove("hidden");
           beep("end");
-          toast("⏰ Time Up! Questions vanished — 5 min me HD photos upload karein!");
+          toast("⏰ Time Up! Question paper hidden — 5 min me answer copy upload karein!");
         }
         if (now < t.uploadPhase1End) {
           const rem = Math.ceil((t.uploadPhase1End - now) / 1000);
@@ -1107,11 +1201,11 @@
       }
     }
 
-    // ==================== HD PHOTO UPLOAD ====================
+    // ==================== ANSWER PHOTO UPLOAD ====================
     async function pickHDPhotos(e) {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      toast("✨ Preparing Full-HD photos...");
+      toast("✨ Preparing Full-HD answer photos...");
       for (const f of files) {
         try { upPhotos.push(await toHD(f, 1920, 0.88)); } catch {}
       }
@@ -1151,9 +1245,9 @@
     function renderUpPreview() {
       document.getElementById("btn-submit-photos").disabled = upPhotos.length === 0;
       document.getElementById("up-preview-grid").innerHTML = upPhotos.map((src, i) => `
-        <div class="photo-thumb" onclick="openLb('${src}')">
+        <div class="photo-thumb" onclick="openLb('${src}', false)">
           <img src="${src}" />
-          <span class="photo-tag">HD ${i+1}</span>
+          <span class="photo-tag">Ans ${i+1}</span>
           <button class="photo-del" onclick="event.stopPropagation(); delUpPhoto(${i})">✕</button>
         </div>
       `).join("");
@@ -1209,7 +1303,7 @@
       } else {
         cPane.innerHTML = toCheck.map(sub => {
           const t = state.tests.find(x => x.id === sub.testId);
-          const tot = t.questions.reduce((a, b) => a + b.marks, 0);
+          const tot = getTestTotalMarks(t);
           return `
             <div class="card mb-3">
               <div class="flex justify-between items-center mb-2" style="flex-wrap:wrap; gap:6px;">
@@ -1217,13 +1311,28 @@
                 <span class="badge ${sub.penaltyMarks>0?'badge-danger':'badge-bio'}">${sub.lateLabel}</span>
               </div>
               <h3 style="font-weight:800; font-size:1rem; margin-bottom:8px;">${esc(t.chapterName)} (${PLAYERS[sub.studentId].name})</h3>
-              <div class="q-box">
-                ${t.questions.map((q, i) => `<div style="font-size:0.83rem; margin-bottom:3px;"><b>Q${i+1} (${q.marks}m):</b> ${esc(q.text)}</div>`).join("")}
-              </div>
+
+              ${t.questionPhotos?.length || t.questions?.length ? `
+                <div class="q-box">
+                  <div style="font-size:0.74rem; font-weight:700; color:var(--text-2); margin-bottom:6px;">ORIGINAL QUESTION PAPER (${tot} Marks)</div>
+                  ${t.questionPhotos?.length ? `
+                    <div class="photo-grid mb-2">
+                      ${t.questionPhotos.map((src, i) => `
+                        <div class="photo-thumb" onclick="openLb('${src}', false)">
+                          <img src="${src}" /><span class="photo-tag">Q-Paper ${i+1}</span>
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                  ${(t.questions || []).map((q, i) => `<div style="font-size:0.83rem; margin-bottom:3px;"><b>Q${i+1} (${q.marks}m):</b> ${esc(q.text)}</div>`).join("")}
+                </div>
+              ` : ""}
+
+              <div style="font-size:0.76rem; font-weight:700; color:#34d399; margin-bottom:6px;">📸 STUDENT ANSWER SHEET (Tap to Zoom)</div>
               <div class="photo-grid mb-3">
                 ${sub.photos.map((src, i) => `
-                  <div class="photo-thumb" onclick="openLb('${src}')">
-                    <img src="${src}" /><span class="photo-tag">HD ${i+1}</span>
+                  <div class="photo-thumb" onclick="openLb('${src}', false)">
+                    <img src="${src}" /><span class="photo-tag">Ans ${i+1}</span>
                   </div>
                 `).join("")}
               </div>
@@ -1268,7 +1377,7 @@
                 </div>
               </div>
               ${r.feedback ? `<div style="font-size:0.8rem; color:var(--text-2); margin-bottom:8px;">💬 ${esc(r.feedback)}</div>` : ""}
-              ${sub?.photos?.length ? `<div class="flex gap-1" style="flex-wrap:wrap;">${sub.photos.map((src, i) => `<button class="btn btn-ghost btn-sm" onclick="openLb('${src}')">🖼️ P${i+1}</button>`).join("")}</div>` : ""}
+              ${sub?.photos?.length ? `<div class="flex gap-1" style="flex-wrap:wrap;">${sub.photos.map((src, i) => `<button class="btn btn-ghost btn-sm" onclick="openLb('${src}', false)">🖼️ P${i+1}</button>`).join("")}</div>` : ""}
             </div>
           `;
         }).join("") + `</div>`;
@@ -1286,7 +1395,7 @@
     function publishGrade(subId) {
       const sub = state.submissions.find(s => s.id === subId);
       const t = state.tests.find(x => x.id === sub.testId);
-      const tot = t.questions.reduce((a, b) => a + b.marks, 0);
+      const tot = getTestTotalMarks(t);
       const raw = parseFloat(document.getElementById(`mk-${subId}`).value);
       if (isNaN(raw) || raw < 0 || raw > tot) return toast(`⚠️ 0 se ${tot} ke beech marks dalein!`);
 
@@ -1464,7 +1573,14 @@
         Biology: Array.from(new Set([...state.manualDone.Biology, ...(remote.manualDone?.Biology || [])])),
         Chemistry: Array.from(new Set([...state.manualDone.Chemistry, ...(remote.manualDone?.Chemistry || [])]))
       };
-      if (remote.passcodes) state.passcodes = { ...state.passcodes, ...remote.passcodes };
+      if (remote.passcodes) {
+        if (remote.passcodes.ashish != null && String(remote.passcodes.ashish).trim() !== "") {
+          state.passcodes.ashish = String(remote.passcodes.ashish).trim();
+        }
+        if (remote.passcodes.swati != null && String(remote.passcodes.swati).trim() !== "") {
+          state.passcodes.swati = String(remote.passcodes.swati).trim();
+        }
+      }
     }
 
     async function pushCloudSafe() {
@@ -1557,14 +1673,17 @@
     }
 
     // ==================== LIGHTBOX, CONFETTI & AUDIO ====================
-    function openLb(src) {
-      lbScale = 1; lbRot = 0;
+    function openLb(src, isQ = false) {
+      lbScale = 1; lbRot = 0; lbIsQuestion = isQ;
       const img = document.getElementById("lb-img");
       img.src = src;
       img.style.transform = "scale(1) rotate(0deg)";
       document.getElementById("lightbox").classList.remove("hidden");
     }
-    function closeLb() { document.getElementById("lightbox").classList.add("hidden"); }
+    function closeLb() {
+      lbIsQuestion = false;
+      document.getElementById("lightbox").classList.add("hidden");
+    }
     function lbZoom(d) { lbScale = Math.min(3, Math.max(0.5, lbScale + d)); applyLb(); }
     function lbRotate() { lbRot = (lbRot + 90) % 360; applyLb(); }
     function applyLb() { document.getElementById("lb-img").style.transform = `scale(${lbScale}) rotate(${lbRot}deg)`; }
